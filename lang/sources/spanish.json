@@ -1,0 +1,91 @@
+{
+  "id": "spanish",
+  "native_name": "Español",
+  "english_name": "Spanish",
+  "short_code": "s",
+  "aliases": [
+    "spanish",
+    "español",
+    "espanol",
+    "es"
+  ],
+  "concepts": {
+    "print": [
+      "imprimir"
+    ],
+    "input": [
+      "entrada"
+    ],
+    "if": [
+      "si",
+      "sí"
+    ],
+    "else": [
+      "sino"
+    ],
+    "for": [
+      "para"
+    ],
+    "while": [
+      "mientras"
+    ],
+    "function": [
+      "funcion",
+      "función"
+    ],
+    "return": [
+      "devolver"
+    ],
+    "import": [
+      "importar"
+    ],
+    "true": [
+      "verdadero"
+    ],
+    "false": [
+      "falso"
+    ],
+    "null": [
+      "nulo"
+    ],
+    "and": [
+      "y"
+    ],
+    "or": [
+      "o"
+    ],
+    "not": [
+      "no"
+    ],
+    "in": [
+      "en"
+    ],
+    "is": [
+      "es"
+    ],
+    "length": [
+      "longitud"
+    ],
+    "type": [
+      "tipo"
+    ],
+    "range": [
+      "rango"
+    ],
+    "append": [
+      "agregar"
+    ],
+    "remove": [
+      "eliminar"
+    ],
+    "try": [
+      "intentar"
+    ],
+    "catch": [
+      "capturar"
+    ],
+    "class": [
+      "clase"
+    ]
+  }
+}

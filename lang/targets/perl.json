@@ -1,0 +1,39 @@
+{
+  "id": "perl",
+  "display_name": "Perl",
+  "output_extension": ".pl",
+  "runtime_commands": [
+    "perl"
+  ],
+  "line_comments": [
+    "#"
+  ],
+  "block_comments": [],
+  "concepts": {
+    "print": "print",
+    "input": "<STDIN>",
+    "if": "if",
+    "else": "else",
+    "for": "for",
+    "while": "while",
+    "function": "sub",
+    "return": "return",
+    "import": "use",
+    "true": "1",
+    "false": "0",
+    "null": "undef",
+    "and": "and",
+    "or": "or",
+    "not": "not",
+    "in": "grep",
+    "is": "eq",
+    "length": "length",
+    "type": "ref",
+    "range": "..",
+    "append": "push",
+    "remove": "splice",
+    "try": "eval",
+    "catch": "catch",
+    "class": "package"
+  }
+}

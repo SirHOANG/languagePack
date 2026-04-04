@@ -1,0 +1,4 @@
+add_executable(nativelang_tests test_nativelang.cpp)
+target_link_libraries(nativelang_tests PRIVATE nativelang)
+
+add_test(NAME nativelang_tests COMMAND nativelang_tests)

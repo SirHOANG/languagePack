@@ -1,0 +1,39 @@
+{
+  "id": "bash",
+  "display_name": "Bash",
+  "output_extension": ".sh",
+  "runtime_commands": [
+    "bash"
+  ],
+  "line_comments": [
+    "#"
+  ],
+  "block_comments": [],
+  "concepts": {
+    "print": "echo",
+    "input": "read",
+    "if": "if",
+    "else": "else",
+    "for": "for",
+    "while": "while",
+    "function": "function",
+    "return": "return",
+    "import": "source",
+    "true": "true",
+    "false": "false",
+    "null": "\"\"",
+    "and": "&&",
+    "or": "||",
+    "not": "!",
+    "in": "in",
+    "is": "==",
+    "length": "${#}",
+    "type": "type",
+    "range": "seq",
+    "append": "+=",
+    "remove": "unset",
+    "try": "set -e",
+    "catch": "trap",
+    "class": "class"
+  }
+}

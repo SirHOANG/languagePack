@@ -1,0 +1,44 @@
+{
+  "id": "dart",
+  "display_name": "Dart",
+  "output_extension": ".dart",
+  "runtime_commands": [
+    "dart"
+  ],
+  "line_comments": [
+    "//"
+  ],
+  "block_comments": [
+    [
+      "/*",
+      "*/"
+    ]
+  ],
+  "concepts": {
+    "print": "print",
+    "input": "stdin.readLineSync",
+    "if": "if",
+    "else": "else",
+    "for": "for",
+    "while": "while",
+    "function": "void",
+    "return": "return",
+    "import": "import",
+    "true": "true",
+    "false": "false",
+    "null": "null",
+    "and": "&&",
+    "or": "||",
+    "not": "!",
+    "in": "in",
+    "is": "is",
+    "length": "length",
+    "type": "runtimeType",
+    "range": "List.generate",
+    "append": "add",
+    "remove": "remove",
+    "try": "try",
+    "catch": "catch",
+    "class": "class"
+  }
+}

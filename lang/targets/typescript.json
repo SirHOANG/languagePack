@@ -1,0 +1,44 @@
+{
+  "id": "typescript",
+  "display_name": "TypeScript",
+  "output_extension": ".ts",
+  "runtime_commands": [
+    "node"
+  ],
+  "line_comments": [
+    "//"
+  ],
+  "block_comments": [
+    [
+      "/*",
+      "*/"
+    ]
+  ],
+  "concepts": {
+    "print": "console.log",
+    "input": "prompt",
+    "if": "if",
+    "else": "else",
+    "for": "for",
+    "while": "while",
+    "function": "function",
+    "return": "return",
+    "import": "import",
+    "true": "true",
+    "false": "false",
+    "null": "null",
+    "and": "&&",
+    "or": "||",
+    "not": "!",
+    "in": "in",
+    "is": "===",
+    "length": "length",
+    "type": "typeof",
+    "range": "range",
+    "append": "push",
+    "remove": "splice",
+    "try": "try",
+    "catch": "catch",
+    "class": "class"
+  }
+}

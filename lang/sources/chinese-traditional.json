@@ -1,0 +1,88 @@
+{
+  "id": "chinese-traditional",
+  "native_name": "繁體中文",
+  "english_name": "Chinese (Traditional)",
+  "short_code": "ct",
+  "aliases": [
+    "traditional chinese",
+    "繁體中文",
+    "zh-tw"
+  ],
+  "concepts": {
+    "print": [
+      "列印"
+    ],
+    "input": [
+      "輸入"
+    ],
+    "if": [
+      "如果"
+    ],
+    "else": [
+      "否則"
+    ],
+    "for": [
+      "為"
+    ],
+    "while": [
+      "當"
+    ],
+    "function": [
+      "函數"
+    ],
+    "return": [
+      "返回"
+    ],
+    "import": [
+      "匯入"
+    ],
+    "true": [
+      "真"
+    ],
+    "false": [
+      "假"
+    ],
+    "null": [
+      "空"
+    ],
+    "and": [
+      "和"
+    ],
+    "or": [
+      "或"
+    ],
+    "not": [
+      "非"
+    ],
+    "in": [
+      "在"
+    ],
+    "is": [
+      "是"
+    ],
+    "length": [
+      "長度"
+    ],
+    "type": [
+      "類型"
+    ],
+    "range": [
+      "範圍"
+    ],
+    "append": [
+      "新增"
+    ],
+    "remove": [
+      "刪除"
+    ],
+    "try": [
+      "嘗試"
+    ],
+    "catch": [
+      "捕獲"
+    ],
+    "class": [
+      "類"
+    ]
+  }
+}

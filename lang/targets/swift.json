@@ -1,0 +1,44 @@
+{
+  "id": "swift",
+  "display_name": "Swift",
+  "output_extension": ".swift",
+  "runtime_commands": [
+    "swift"
+  ],
+  "line_comments": [
+    "//"
+  ],
+  "block_comments": [
+    [
+      "/*",
+      "*/"
+    ]
+  ],
+  "concepts": {
+    "print": "print",
+    "input": "readLine",
+    "if": "if",
+    "else": "else",
+    "for": "for",
+    "while": "while",
+    "function": "func",
+    "return": "return",
+    "import": "import",
+    "true": "true",
+    "false": "false",
+    "null": "nil",
+    "and": "&&",
+    "or": "||",
+    "not": "!",
+    "in": "in",
+    "is": "is",
+    "length": "count",
+    "type": "type(of:)",
+    "range": "...",
+    "append": "append",
+    "remove": "remove",
+    "try": "do",
+    "catch": "catch",
+    "class": "class"
+  }
+}

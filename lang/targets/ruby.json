@@ -1,0 +1,44 @@
+{
+  "id": "ruby",
+  "display_name": "Ruby",
+  "output_extension": ".rb",
+  "runtime_commands": [
+    "ruby"
+  ],
+  "line_comments": [
+    "#"
+  ],
+  "block_comments": [
+    [
+      "=begin",
+      "=end"
+    ]
+  ],
+  "concepts": {
+    "print": "puts",
+    "input": "gets",
+    "if": "if",
+    "else": "else",
+    "for": "for",
+    "while": "while",
+    "function": "def",
+    "return": "return",
+    "import": "require",
+    "true": "true",
+    "false": "false",
+    "null": "nil",
+    "and": "and",
+    "or": "or",
+    "not": "not",
+    "in": "in",
+    "is": "==",
+    "length": "length",
+    "type": "class",
+    "range": "..",
+    "append": "push",
+    "remove": "delete",
+    "try": "begin",
+    "catch": "rescue",
+    "class": "class"
+  }
+}

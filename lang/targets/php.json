@@ -1,0 +1,45 @@
+{
+  "id": "php",
+  "display_name": "PHP",
+  "output_extension": ".php",
+  "runtime_commands": [
+    "php"
+  ],
+  "line_comments": [
+    "//",
+    "#"
+  ],
+  "block_comments": [
+    [
+      "/*",
+      "*/"
+    ]
+  ],
+  "concepts": {
+    "print": "echo",
+    "input": "readline",
+    "if": "if",
+    "else": "else",
+    "for": "for",
+    "while": "while",
+    "function": "function",
+    "return": "return",
+    "import": "include",
+    "true": "true",
+    "false": "false",
+    "null": "null",
+    "and": "&&",
+    "or": "||",
+    "not": "!",
+    "in": "in_array",
+    "is": "===",
+    "length": "count",
+    "type": "gettype",
+    "range": "range",
+    "append": "array_push",
+    "remove": "unset",
+    "try": "try",
+    "catch": "catch",
+    "class": "class"
+  }
+}

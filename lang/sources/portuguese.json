@@ -1,0 +1,94 @@
+{
+  "id": "portuguese",
+  "native_name": "Português",
+  "english_name": "Portuguese",
+  "short_code": "p",
+  "aliases": [
+    "portuguese",
+    "português",
+    "portugues",
+    "pt",
+    "brasil"
+  ],
+  "concepts": {
+    "print": [
+      "imprimir"
+    ],
+    "input": [
+      "entrada"
+    ],
+    "if": [
+      "se"
+    ],
+    "else": [
+      "senao",
+      "senão"
+    ],
+    "for": [
+      "para"
+    ],
+    "while": [
+      "enquanto"
+    ],
+    "function": [
+      "funcao",
+      "função"
+    ],
+    "return": [
+      "retornar"
+    ],
+    "import": [
+      "importar"
+    ],
+    "true": [
+      "verdadeiro"
+    ],
+    "false": [
+      "falso"
+    ],
+    "null": [
+      "nulo"
+    ],
+    "and": [
+      "e"
+    ],
+    "or": [
+      "ou"
+    ],
+    "not": [
+      "nao",
+      "não"
+    ],
+    "in": [
+      "em"
+    ],
+    "is": [
+      "eh",
+      "é"
+    ],
+    "length": [
+      "tamanho"
+    ],
+    "type": [
+      "tipo"
+    ],
+    "range": [
+      "intervalo"
+    ],
+    "append": [
+      "adicionar"
+    ],
+    "remove": [
+      "remover"
+    ],
+    "try": [
+      "tentar"
+    ],
+    "catch": [
+      "capturar"
+    ],
+    "class": [
+      "classe"
+    ]
+  }
+}

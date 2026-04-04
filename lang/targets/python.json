@@ -1,0 +1,39 @@
+{
+  "id": "python",
+  "display_name": "Python",
+  "output_extension": ".py",
+  "runtime_commands": [
+    "python"
+  ],
+  "line_comments": [
+    "#"
+  ],
+  "block_comments": [],
+  "concepts": {
+    "print": "print",
+    "input": "input",
+    "if": "if",
+    "else": "else",
+    "for": "for",
+    "while": "while",
+    "function": "def",
+    "return": "return",
+    "import": "import",
+    "true": "True",
+    "false": "False",
+    "null": "None",
+    "and": "and",
+    "or": "or",
+    "not": "not",
+    "in": "in",
+    "is": "is",
+    "length": "len",
+    "type": "type",
+    "range": "range",
+    "append": "append",
+    "remove": "remove",
+    "try": "try",
+    "catch": "except",
+    "class": "class"
+  }
+}

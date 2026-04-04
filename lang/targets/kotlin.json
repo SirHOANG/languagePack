@@ -1,0 +1,44 @@
+{
+  "id": "kotlin",
+  "display_name": "Kotlin",
+  "output_extension": ".kt",
+  "runtime_commands": [
+    "kotlin"
+  ],
+  "line_comments": [
+    "//"
+  ],
+  "block_comments": [
+    [
+      "/*",
+      "*/"
+    ]
+  ],
+  "concepts": {
+    "print": "println",
+    "input": "readLine",
+    "if": "if",
+    "else": "else",
+    "for": "for",
+    "while": "while",
+    "function": "fun",
+    "return": "return",
+    "import": "import",
+    "true": "true",
+    "false": "false",
+    "null": "null",
+    "and": "&&",
+    "or": "||",
+    "not": "!",
+    "in": "in",
+    "is": "is",
+    "length": "length",
+    "type": "::class",
+    "range": "..",
+    "append": "add",
+    "remove": "remove",
+    "try": "try",
+    "catch": "catch",
+    "class": "class"
+  }
+}

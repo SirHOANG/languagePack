@@ -1,0 +1,42 @@
+{
+  "id": "c",
+  "display_name": "C",
+  "output_extension": ".c",
+  "runtime_commands": [],
+  "line_comments": [
+    "//"
+  ],
+  "block_comments": [
+    [
+      "/*",
+      "*/"
+    ]
+  ],
+  "concepts": {
+    "print": "printf",
+    "input": "scanf",
+    "if": "if",
+    "else": "else",
+    "for": "for",
+    "while": "while",
+    "function": "void",
+    "return": "return",
+    "import": "#include",
+    "true": "1",
+    "false": "0",
+    "null": "NULL",
+    "and": "&&",
+    "or": "||",
+    "not": "!",
+    "in": "in",
+    "is": "==",
+    "length": "strlen",
+    "type": "typeof",
+    "range": "range",
+    "append": "append",
+    "remove": "remove",
+    "try": "try",
+    "catch": "catch",
+    "class": "struct"
+  }
+}

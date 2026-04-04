@@ -1,0 +1,39 @@
+{
+  "id": "r",
+  "display_name": "R",
+  "output_extension": ".R",
+  "runtime_commands": [
+    "Rscript"
+  ],
+  "line_comments": [
+    "#"
+  ],
+  "block_comments": [],
+  "concepts": {
+    "print": "print",
+    "input": "readline",
+    "if": "if",
+    "else": "else",
+    "for": "for",
+    "while": "while",
+    "function": "function",
+    "return": "return",
+    "import": "library",
+    "true": "TRUE",
+    "false": "FALSE",
+    "null": "NULL",
+    "and": "&",
+    "or": "|",
+    "not": "!",
+    "in": "%in%",
+    "is": "inherits",
+    "length": "length",
+    "type": "class",
+    "range": "seq",
+    "append": "append",
+    "remove": "rm",
+    "try": "tryCatch",
+    "catch": "error",
+    "class": "setClass"
+  }
+}

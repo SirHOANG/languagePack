@@ -1,0 +1,42 @@
+{
+  "id": "cpp",
+  "display_name": "C++",
+  "output_extension": ".cpp",
+  "runtime_commands": [],
+  "line_comments": [
+    "//"
+  ],
+  "block_comments": [
+    [
+      "/*",
+      "*/"
+    ]
+  ],
+  "concepts": {
+    "print": "std::cout",
+    "input": "std::cin",
+    "if": "if",
+    "else": "else",
+    "for": "for",
+    "while": "while",
+    "function": "auto",
+    "return": "return",
+    "import": "#include",
+    "true": "true",
+    "false": "false",
+    "null": "nullptr",
+    "and": "&&",
+    "or": "||",
+    "not": "!",
+    "in": "in",
+    "is": "==",
+    "length": "size",
+    "type": "typeid",
+    "range": "range",
+    "append": "push_back",
+    "remove": "erase",
+    "try": "try",
+    "catch": "catch",
+    "class": "class"
+  }
+}

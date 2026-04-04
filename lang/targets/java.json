@@ -1,0 +1,44 @@
+{
+  "id": "java",
+  "display_name": "Java",
+  "output_extension": ".java",
+  "runtime_commands": [
+    "java"
+  ],
+  "line_comments": [
+    "//"
+  ],
+  "block_comments": [
+    [
+      "/*",
+      "*/"
+    ]
+  ],
+  "concepts": {
+    "print": "System.out.println",
+    "input": "scanner.nextLine",
+    "if": "if",
+    "else": "else",
+    "for": "for",
+    "while": "while",
+    "function": "void",
+    "return": "return",
+    "import": "import",
+    "true": "true",
+    "false": "false",
+    "null": "null",
+    "and": "&&",
+    "or": "||",
+    "not": "!",
+    "in": "in",
+    "is": "==",
+    "length": "length",
+    "type": "getClass",
+    "range": "IntStream.range",
+    "append": "add",
+    "remove": "remove",
+    "try": "try",
+    "catch": "catch",
+    "class": "class"
+  }
+}

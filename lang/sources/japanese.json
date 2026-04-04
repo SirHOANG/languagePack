@@ -1,0 +1,90 @@
+{
+  "id": "japanese",
+  "native_name": "日本語",
+  "english_name": "Japanese",
+  "short_code": "j",
+  "aliases": [
+    "japanese",
+    "日本語",
+    "ja"
+  ],
+  "concepts": {
+    "print": [
+      "表示",
+      "表示する"
+    ],
+    "input": [
+      "入力"
+    ],
+    "if": [
+      "もし"
+    ],
+    "else": [
+      "それ以外"
+    ],
+    "for": [
+      "ため"
+    ],
+    "while": [
+      "間"
+    ],
+    "function": [
+      "関数"
+    ],
+    "return": [
+      "戻す"
+    ],
+    "import": [
+      "取込",
+      "取り込む"
+    ],
+    "true": [
+      "真"
+    ],
+    "false": [
+      "偽"
+    ],
+    "null": [
+      "無"
+    ],
+    "and": [
+      "かつ"
+    ],
+    "or": [
+      "または"
+    ],
+    "not": [
+      "ない"
+    ],
+    "in": [
+      "中"
+    ],
+    "is": [
+      "です"
+    ],
+    "length": [
+      "長さ"
+    ],
+    "type": [
+      "型"
+    ],
+    "range": [
+      "範囲"
+    ],
+    "append": [
+      "追加"
+    ],
+    "remove": [
+      "削除"
+    ],
+    "try": [
+      "試す"
+    ],
+    "catch": [
+      "捕まえる"
+    ],
+    "class": [
+      "クラス"
+    ]
+  }
+}

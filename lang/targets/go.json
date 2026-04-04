@@ -1,0 +1,44 @@
+{
+  "id": "go",
+  "display_name": "Go",
+  "output_extension": ".go",
+  "runtime_commands": [
+    "go"
+  ],
+  "line_comments": [
+    "//"
+  ],
+  "block_comments": [
+    [
+      "/*",
+      "*/"
+    ]
+  ],
+  "concepts": {
+    "print": "fmt.Println",
+    "input": "fmt.Scanln",
+    "if": "if",
+    "else": "else",
+    "for": "for",
+    "while": "for",
+    "function": "func",
+    "return": "return",
+    "import": "import",
+    "true": "true",
+    "false": "false",
+    "null": "nil",
+    "and": "&&",
+    "or": "||",
+    "not": "!",
+    "in": "range",
+    "is": "==",
+    "length": "len",
+    "type": "any",
+    "range": "range",
+    "append": "append",
+    "remove": "remove",
+    "try": "defer",
+    "catch": "recover",
+    "class": "struct"
+  }
+}

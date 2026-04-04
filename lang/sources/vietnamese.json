@@ -1,0 +1,101 @@
+{
+  "id": "vietnamese",
+  "native_name": "Tiếng Việt",
+  "english_name": "Vietnamese",
+  "short_code": "v",
+  "aliases": [
+    "vietnamese",
+    "tiếng việt",
+    "tieng viet",
+    "viet",
+    "vi"
+  ],
+  "concepts": {
+    "print": [
+      "in",
+      "in ra",
+      "in_ra"
+    ],
+    "input": [
+      "nhap",
+      "nhap vao"
+    ],
+    "if": [
+      "neu"
+    ],
+    "else": [
+      "khac",
+      "neu khong"
+    ],
+    "for": [
+      "cho",
+      "voi moi"
+    ],
+    "while": [
+      "trong khi",
+      "trong_khi"
+    ],
+    "function": [
+      "ham"
+    ],
+    "return": [
+      "tra ve",
+      "tra_ve"
+    ],
+    "import": [
+      "nhap tu",
+      "nhap_tu"
+    ],
+    "true": [
+      "dung"
+    ],
+    "false": [
+      "sai"
+    ],
+    "null": [
+      "rong",
+      "khong co"
+    ],
+    "and": [
+      "va"
+    ],
+    "or": [
+      "hoac"
+    ],
+    "not": [
+      "khong"
+    ],
+    "in": [
+      "trong"
+    ],
+    "is": [
+      "la"
+    ],
+    "length": [
+      "do dai",
+      "do_dai"
+    ],
+    "type": [
+      "kieu"
+    ],
+    "range": [
+      "pham vi",
+      "pham_vi"
+    ],
+    "append": [
+      "them"
+    ],
+    "remove": [
+      "xoa"
+    ],
+    "try": [
+      "thu"
+    ],
+    "catch": [
+      "bat"
+    ],
+    "class": [
+      "lop"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "id": "haskell",
+  "display_name": "Haskell",
+  "output_extension": ".hs",
+  "runtime_commands": [
+    "runghc"
+  ],
+  "line_comments": [
+    "--"
+  ],
+  "block_comments": [
+    [
+      "{-",
+      "-}"
+    ]
+  ],
+  "concepts": {
+    "print": "putStrLn",
+    "input": "getLine",
+    "if": "if",
+    "else": "else",
+    "for": "forM_",
+    "while": "whileM",
+    "function": "let",
+    "return": "return",
+    "import": "import",
+    "true": "True",
+    "false": "False",
+    "null": "Nothing",
+    "and": "&&",
+    "or": "||",
+    "not": "not",
+    "in": "in",
+    "is": "==",
+    "length": "length",
+    "type": "::",
+    "range": "..",
+    "append": "++",
+    "remove": "delete",
+    "try": "try",
+    "catch": "catch",
+    "class": "data"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "id": "scala",
+  "display_name": "Scala",
+  "output_extension": ".scala",
+  "runtime_commands": [
+    "scala"
+  ],
+  "line_comments": [
+    "//"
+  ],
+  "block_comments": [
+    [
+      "/*",
+      "*/"
+    ]
+  ],
+  "concepts": {
+    "print": "println",
+    "input": "scala.io.StdIn.readLine",
+    "if": "if",
+    "else": "else",
+    "for": "for",
+    "while": "while",
+    "function": "def",
+    "return": "return",
+    "import": "import",
+    "true": "true",
+    "false": "false",
+    "null": "null",
+    "and": "&&",
+    "or": "||",
+    "not": "!",
+    "in": "in",
+    "is": "isInstanceOf",
+    "length": "length",
+    "type": "getClass",
+    "range": "Range",
+    "append": "append",
+    "remove": "remove",
+    "try": "try",
+    "catch": "catch",
+    "class": "class"
+  }
+}

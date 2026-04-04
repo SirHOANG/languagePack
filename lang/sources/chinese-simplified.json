@@ -1,0 +1,90 @@
+{
+  "id": "chinese-simplified",
+  "native_name": "中文",
+  "english_name": "Chinese (Simplified)",
+  "short_code": "c",
+  "aliases": [
+    "chinese",
+    "simplified chinese",
+    "中文",
+    "zh",
+    "zh-cn"
+  ],
+  "concepts": {
+    "print": [
+      "打印"
+    ],
+    "input": [
+      "输入"
+    ],
+    "if": [
+      "如果"
+    ],
+    "else": [
+      "否则"
+    ],
+    "for": [
+      "为"
+    ],
+    "while": [
+      "当"
+    ],
+    "function": [
+      "函数"
+    ],
+    "return": [
+      "返回"
+    ],
+    "import": [
+      "导入"
+    ],
+    "true": [
+      "真"
+    ],
+    "false": [
+      "假"
+    ],
+    "null": [
+      "空"
+    ],
+    "and": [
+      "和"
+    ],
+    "or": [
+      "或"
+    ],
+    "not": [
+      "非"
+    ],
+    "in": [
+      "在"
+    ],
+    "is": [
+      "是"
+    ],
+    "length": [
+      "长度"
+    ],
+    "type": [
+      "类型"
+    ],
+    "range": [
+      "范围"
+    ],
+    "append": [
+      "添加"
+    ],
+    "remove": [
+      "删除"
+    ],
+    "try": [
+      "尝试"
+    ],
+    "catch": [
+      "捕获"
+    ],
+    "class": [
+      "类"
+    ]
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "id": "french",
+  "native_name": "Français",
+  "english_name": "French",
+  "short_code": "f",
+  "aliases": [
+    "french",
+    "français",
+    "francais",
+    "fr"
+  ],
+  "concepts": {
+    "print": [
+      "afficher",
+      "imprimer"
+    ],
+    "input": [
+      "entree",
+      "entrée"
+    ],
+    "if": [
+      "si"
+    ],
+    "else": [
+      "sinon"
+    ],
+    "for": [
+      "pour"
+    ],
+    "while": [
+      "tant que",
+      "tant_que"
+    ],
+    "function": [
+      "fonction"
+    ],
+    "return": [
+      "retourner"
+    ],
+    "import": [
+      "importer"
+    ],
+    "true": [
+      "vrai"
+    ],
+    "false": [
+      "faux"
+    ],
+    "null": [
+      "nul"
+    ],
+    "and": [
+      "et"
+    ],
+    "or": [
+      "ou"
+    ],
+    "not": [
+      "non"
+    ],
+    "in": [
+      "dans"
+    ],
+    "is": [
+      "est"
+    ],
+    "length": [
+      "longueur"
+    ],
+    "type": [
+      "type"
+    ],
+    "range": [
+      "plage"
+    ],
+    "append": [
+      "ajouter"
+    ],
+    "remove": [
+      "supprimer"
+    ],
+    "try": [
+      "essayer"
+    ],
+    "catch": [
+      "attraper"
+    ],
+    "class": [
+      "classe"
+    ]
+  }
+}

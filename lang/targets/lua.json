@@ -1,0 +1,44 @@
+{
+  "id": "lua",
+  "display_name": "Lua",
+  "output_extension": ".lua",
+  "runtime_commands": [
+    "lua"
+  ],
+  "line_comments": [
+    "--"
+  ],
+  "block_comments": [
+    [
+      "--[[",
+      "]]"
+    ]
+  ],
+  "concepts": {
+    "print": "print",
+    "input": "io.read",
+    "if": "if",
+    "else": "else",
+    "for": "for",
+    "while": "while",
+    "function": "function",
+    "return": "return",
+    "import": "require",
+    "true": "true",
+    "false": "false",
+    "null": "nil",
+    "and": "and",
+    "or": "or",
+    "not": "not",
+    "in": "in",
+    "is": "==",
+    "length": "#",
+    "type": "type",
+    "range": "range",
+    "append": "table.insert",
+    "remove": "table.remove",
+    "try": "pcall",
+    "catch": "xpcall",
+    "class": "class"
+  }
+}

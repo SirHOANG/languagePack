@@ -1,0 +1,88 @@
+{
+  "id": "korean",
+  "native_name": "한국어",
+  "english_name": "Korean",
+  "short_code": "k",
+  "aliases": [
+    "korean",
+    "한국어",
+    "ko"
+  ],
+  "concepts": {
+    "print": [
+      "출력"
+    ],
+    "input": [
+      "입력"
+    ],
+    "if": [
+      "만약"
+    ],
+    "else": [
+      "아니면"
+    ],
+    "for": [
+      "반복"
+    ],
+    "while": [
+      "동안"
+    ],
+    "function": [
+      "함수"
+    ],
+    "return": [
+      "반환"
+    ],
+    "import": [
+      "가져오기"
+    ],
+    "true": [
+      "참"
+    ],
+    "false": [
+      "거짓"
+    ],
+    "null": [
+      "널"
+    ],
+    "and": [
+      "그리고"
+    ],
+    "or": [
+      "또는"
+    ],
+    "not": [
+      "아니다"
+    ],
+    "in": [
+      "안에"
+    ],
+    "is": [
+      "이다"
+    ],
+    "length": [
+      "길이"
+    ],
+    "type": [
+      "유형"
+    ],
+    "range": [
+      "범위"
+    ],
+    "append": [
+      "추가"
+    ],
+    "remove": [
+      "제거"
+    ],
+    "try": [
+      "시도"
+    ],
+    "catch": [
+      "잡기"
+    ],
+    "class": [
+      "클래스"
+    ]
+  }
+}

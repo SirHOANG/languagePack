@@ -1,0 +1,44 @@
+{
+  "id": "csharp",
+  "display_name": "C#",
+  "output_extension": ".cs",
+  "runtime_commands": [
+    "dotnet"
+  ],
+  "line_comments": [
+    "//"
+  ],
+  "block_comments": [
+    [
+      "/*",
+      "*/"
+    ]
+  ],
+  "concepts": {
+    "print": "Console.WriteLine",
+    "input": "Console.ReadLine",
+    "if": "if",
+    "else": "else",
+    "for": "for",
+    "while": "while",
+    "function": "void",
+    "return": "return",
+    "import": "using",
+    "true": "true",
+    "false": "false",
+    "null": "null",
+    "and": "&&",
+    "or": "||",
+    "not": "!",
+    "in": "in",
+    "is": "is",
+    "length": "Length",
+    "type": "GetType",
+    "range": "Enumerable.Range",
+    "append": "Add",
+    "remove": "Remove",
+    "try": "try",
+    "catch": "catch",
+    "class": "class"
+  }
+}

@@ -1,0 +1,12 @@
+build/
+bin/*
+!bin/.gitkeep
+*.obj
+*.o
+*.pdb
+*.ilk
+*.exe
+*.pyc
+__pycache__/
+.pytest_cache/
+.venv/

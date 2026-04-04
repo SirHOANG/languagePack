@@ -1,0 +1,155 @@
+{
+  "sources": [
+    {
+      "id": "vietnamese",
+      "english_name": "Vietnamese",
+      "native_name": "Tiếng Việt",
+      "aliases": [
+        "vietnamese",
+        "tiếng việt",
+        "tieng viet",
+        "viet",
+        "vi"
+      ],
+      "short_code": "v"
+    },
+    {
+      "id": "portuguese",
+      "english_name": "Portuguese",
+      "native_name": "Português",
+      "aliases": [
+        "portuguese",
+        "português",
+        "portugues",
+        "pt",
+        "brasil"
+      ],
+      "short_code": "p"
+    },
+    {
+      "id": "spanish",
+      "english_name": "Spanish",
+      "native_name": "Español",
+      "aliases": [
+        "spanish",
+        "español",
+        "espanol",
+        "es"
+      ],
+      "short_code": "s"
+    },
+    {
+      "id": "chinese-simplified",
+      "english_name": "Chinese (Simplified)",
+      "native_name": "中文",
+      "aliases": [
+        "chinese",
+        "simplified chinese",
+        "中文",
+        "zh",
+        "zh-cn"
+      ],
+      "short_code": "c"
+    },
+    {
+      "id": "chinese-traditional",
+      "english_name": "Chinese (Traditional)",
+      "native_name": "繁體中文",
+      "aliases": [
+        "traditional chinese",
+        "繁體中文",
+        "zh-tw"
+      ],
+      "short_code": "ct"
+    },
+    {
+      "id": "japanese",
+      "english_name": "Japanese",
+      "native_name": "日本語",
+      "aliases": [
+        "japanese",
+        "日本語",
+        "ja"
+      ],
+      "short_code": "j"
+    },
+    {
+      "id": "korean",
+      "english_name": "Korean",
+      "native_name": "한국어",
+      "aliases": [
+        "korean",
+        "한국어",
+        "ko"
+      ],
+      "short_code": "k"
+    },
+    {
+      "id": "arabic",
+      "english_name": "Arabic",
+      "native_name": "العربية",
+      "aliases": [
+        "arabic",
+        "العربية",
+        "ar"
+      ],
+      "short_code": "a"
+    },
+    {
+      "id": "french",
+      "english_name": "French",
+      "native_name": "Français",
+      "aliases": [
+        "french",
+        "français",
+        "francais",
+        "fr"
+      ],
+      "short_code": "f"
+    },
+    {
+      "id": "german",
+      "english_name": "German",
+      "native_name": "Deutsch",
+      "aliases": [
+        "german",
+        "deutsch",
+        "de"
+      ],
+      "short_code": "g"
+    },
+    {
+      "id": "russian",
+      "english_name": "Russian",
+      "native_name": "Русский",
+      "aliases": [
+        "russian",
+        "русский",
+        "ru"
+      ],
+      "short_code": "r"
+    }
+  ],
+  "targets": [
+    "python",
+    "javascript",
+    "typescript",
+    "lua",
+    "java",
+    "c",
+    "cpp",
+    "csharp",
+    "go",
+    "rust",
+    "ruby",
+    "php",
+    "swift",
+    "kotlin",
+    "r",
+    "dart",
+    "perl",
+    "haskell",
+    "scala",
+    "bash"
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "id": "rust",
+  "display_name": "Rust",
+  "output_extension": ".rs",
+  "runtime_commands": [
+    "cargo"
+  ],
+  "line_comments": [
+    "//"
+  ],
+  "block_comments": [
+    [
+      "/*",
+      "*/"
+    ]
+  ],
+  "concepts": {
+    "print": "println!",
+    "input": "read_line",
+    "if": "if",
+    "else": "else",
+    "for": "for",
+    "while": "while",
+    "function": "fn",
+    "return": "return",
+    "import": "use",
+    "true": "true",
+    "false": "false",
+    "null": "None",
+    "and": "&&",
+    "or": "||",
+    "not": "!",
+    "in": "in",
+    "is": "==",
+    "length": "len",
+    "type": "type_of",
+    "range": "..",
+    "append": "push",
+    "remove": "remove",
+    "try": "match",
+    "catch": "unwrap_or_else",
+    "class": "struct"
+  }
+}

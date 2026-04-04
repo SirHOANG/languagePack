@@ -1,0 +1,94 @@
+{
+  "id": "german",
+  "native_name": "Deutsch",
+  "english_name": "German",
+  "short_code": "g",
+  "aliases": [
+    "german",
+    "deutsch",
+    "de"
+  ],
+  "concepts": {
+    "print": [
+      "drucken",
+      "ausgeben"
+    ],
+    "input": [
+      "eingabe"
+    ],
+    "if": [
+      "wenn"
+    ],
+    "else": [
+      "sonst"
+    ],
+    "for": [
+      "fuer",
+      "für"
+    ],
+    "while": [
+      "waehrend",
+      "während"
+    ],
+    "function": [
+      "funktion"
+    ],
+    "return": [
+      "zurueck",
+      "zurück"
+    ],
+    "import": [
+      "importieren"
+    ],
+    "true": [
+      "wahr"
+    ],
+    "false": [
+      "falsch"
+    ],
+    "null": [
+      "null"
+    ],
+    "and": [
+      "und"
+    ],
+    "or": [
+      "oder"
+    ],
+    "not": [
+      "nicht"
+    ],
+    "in": [
+      "in"
+    ],
+    "is": [
+      "ist"
+    ],
+    "length": [
+      "laenge",
+      "länge"
+    ],
+    "type": [
+      "typ"
+    ],
+    "range": [
+      "bereich"
+    ],
+    "append": [
+      "anfuegen",
+      "anfügen"
+    ],
+    "remove": [
+      "entfernen"
+    ],
+    "try": [
+      "versuchen"
+    ],
+    "catch": [
+      "fangen"
+    ],
+    "class": [
+      "klasse"
+    ]
+  }
+}

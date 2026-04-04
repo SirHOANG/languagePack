@@ -1,0 +1,24 @@
+{
+  "languagepack.executablePath": "${workspaceFolder}\\build\\nativelang.exe",
+  "languagepack.validateOnSave": true,
+  "files.associations": {
+    "docs/**/*.py": "languagepack-python",
+    "docs/**/*.js": "languagepack-javascript",
+    "docs/**/*.ts": "languagepack-typescript",
+    "docs/**/*.cpp": "languagepack-cpp",
+    "native/**/*.py": "languagepack-python",
+    "native/**/*.js": "languagepack-javascript",
+    "native/**/*.ts": "languagepack-typescript",
+    "native/**/*.cpp": "languagepack-cpp",
+    "docs/**/test.py": "languagepack-python",
+    "tests/smoke/*.py": "languagepack-python",
+    "tests/smoke/*.js": "languagepack-javascript",
+    "tests/smoke/*.ts": "languagepack-typescript",
+    "tests/smoke/*.cpp": "languagepack-cpp",
+    "tests/smoke/*.generated.py": "python",
+    "tests/smoke/*.generated.js": "javascript",
+    "tests/smoke/*.generated.ts": "typescript",
+    "tests/smoke/*.generated.cpp": "cpp",
+    "docs/**/test.generated.py": "python"
+  }
+}

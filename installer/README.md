@@ -1,18 +1,54 @@
 # LanguagePack Installer
 
-This package is the Python bootstrap layer for NativeLang. It is responsible for:
+`languagepack` is the public package and CLI surface.
+`nativelang` remains the C++ transpiler core executable underneath it.
+
+This installer package is responsible for:
 
 - detecting the current platform and architecture
 - downloading or copying the matching NativeLang binary bundle
 - prompting for the user's native language and target programming language
-- writing the NativeLang config file
-- updating the user's PATH so `nativelang` is callable globally
+- writing the LanguagePack config file
+- updating the user's PATH so the core is callable globally
+- exposing a stable `languagepack` wrapper command
 
-For stock Windows Python environments, the practical publish/install command is:
+## Python Installation
 
 ```powershell
 py -m pip install languagepack
+languagepack init
+```
+
+Equivalent shell form:
+
+```bash
+pip install languagepack
+languagepack init
+```
+
+Compatibility command:
+
+```bash
 languagepack-bootstrap
 ```
 
-If you want to expose a shorter wrapper such as `py install languagepack`, publish that alias through a shell shim or package manager wrapper.
+## Command Model
+
+- `languagepack init` runs first-time setup, downloads the binary bundle when needed, and writes the default config.
+- `languagepack doctor` inspects config presence and core binary resolution.
+- `languagepack <core-command>` delegates to the `nativelang` binary after setup.
+
+Example:
+
+```bash
+languagepack transpile hello.py
+languagepack run hello.py
+```
+
+LanguagePack reads header directives from real source files, for example:
+
+```python
+# nativelang: vietnamese
+# target: python
+in ra("Xin chao")
+```

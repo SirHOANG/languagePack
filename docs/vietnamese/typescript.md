@@ -1,25 +1,65 @@
-# Tiếng Việt -> TypeScript
+﻿# Tiáº¿ng Viá»‡t -> TypeScript
 
-                NativeLang seed reference for writing Vietnamese syntax that transpiles to TypeScript.
+Viáº¿t mÃ£ báº±ng tá»« khÃ³a tiáº¿ng Viá»‡t rá»“i chuyá»ƒn sang Python, JavaScript, Java vÃ  cÃ¡c ngÃ´n ngá»¯ láº­p trÃ¬nh tháº­t khÃ¡c.
 
-                File extension: `.vts`
+Real source file extension: `.ts`
 
-                | Concept | Native alias | TypeScript output |
-                | --- | --- | --- |
-                | `print` | `in` | `console.log` |
-| `if` | `neu` | `if` |
-| `else` | `khac` | `else` |
-| `function` | `ham` | `function` |
-| `return` | `tra ve` | `return` |
-| `class` | `lop` | `class` |
-| `try` | `thu` | `try` |
-| `catch` | `bat` | `catch` |
+| Concept | Category | Native term | Aliases | TypeScript output |
+| --- | --- | --- | --- | --- |
+| `switch` | `control_flow` | `chuyen` | `chuyen, switch` | `switch` |
+| `case` | `control_flow` | `truong hop` | `truong hop, truong_hop, truonghop, case` | `case` |
+| `default` | `control_flow` | `mac dinh` | `mac dinh, mac_dinh, macdinh, default` | `default` |
+| `interface` | `declaration` | `giao dien` | `giao dien, giao_dien, giaodien, interface` | `interface` |
+| `enum` | `declaration` | `liet ke` | `liet ke, liet_ke, lietke, enum` | `enum` |
+| `constructor` | `declaration` | `ham tao` | `ham tao, ham_tao, hamtao, constructor` | `constructor` |
+| `integer` | `types` | `so nguyen` | `so nguyen, so_nguyen, songuyen, integer` | `number` |
+| `string_type` | `types` | `chuoi kieu` | `chuoi kieu, chuoi_kieu, chuoikieu, string, string_type` | `string` |
+| `boolean` | `types` | `logic` | `logic, boolean` | `boolean` |
+| `array_type` | `types` | `mang kieu` | `mang kieu, mang_kieu, mangkieu, array, array_type` | `Array` |
+| `dictionary` | `types` | `tu dien` | `tu dien, tu_dien, tudien, dictionary` | `Record` |
+| `open_file` | `files` | `mo tep` | `mo tep, mo_tep, motep, open file, open_file` | `fs.openSync` |
+| `read_file` | `files` | `doc tep` | `doc tep, doc_tep, doctep, read file, read_file` | `fs.readFileSync` |
+| `write_file` | `files` | `ghi tep` | `ghi tep, ghi_tep, ghitep, write file, write_file` | `fs.writeFileSync` |
+| `directory` | `files` | `thu muc` | `thu muc, thu_muc, thumuc, directory` | `fs.readdirSync` |
+| `path_type` | `files` | `duong dan kieu` | `duong dan kieu, duong_dan_kieu, duongdankieu, path, path_type` | `path` |
+| `request` | `networking` | `yeu cau` | `yeu cau, yeu_cau, yeucau, request` | `Request` |
+| `response` | `networking` | `phan hoi` | `phan hoi, phan_hoi, phanhoi, response` | `Response` |
+| `http_get` | `networking` | `http lay` | `http lay, http_lay, httplay, http get, http_get` | `fetch` |
+| `http_post` | `networking` | `http gui` | `http gui, http_gui, httpgui, http post, http_post` | `fetch` |
+| `header` | `networking` | `tieu de` | `tieu de, tieu_de, tieude, header` | `header` |
+| `status_code` | `networking` | `trang thai ma` | `trang thai ma, trang_thai_ma, trangthaima, status code, status_code` | `status` |
+| `async` | `concurrency` | `bat dong bo` | `bat dong bo, bat_dong_bo, batdongbo, async` | `async` |
+| `await_result` | `concurrency` | `cho ket qua` | `cho ket qua, cho_ket_qua, choketqua, await, await_result` | `await` |
+| `thread` | `concurrency` | `luong` | `luong, thread` | `thread` |
+| `mutex` | `concurrency` | `khoa tranh chap` | `khoa tranh chap, khoa_tranh_chap, khoatranhchap, mutex` | `mutex` |
+| `exception` | `errors` | `ngoai le` | `ngoai le, ngoai_le, ngoaile, exception` | `Error` |
+| `warning_message` | `errors` | `canh bao thong diep` | `canh bao thong diep, canh_bao_thong_diep, canhbaothongdiep, warning message, warning_message` | `console.warn` |
+| `syntax_error` | `errors` | `cu phap loi` | `cu phap loi, cu_phap_loi, cuphaploi, syntax error, syntax_error` | `SyntaxError` |
+| `inheritance` | `oop` | `ke thua` | `ke thua, ke_thua, kethua, inheritance` | `extends` |
+| `polymorphism` | `oop` | `da hinh` | `da hinh, da_hinh, dahinh, polymorphism` | `polymorphism` |
+| `lambda_expression` | `functional` | `lambda bieu thuc` | `lambda bieu thuc, lambda_bieu_thuc, lambdabieuthuc, lambda expression, lambda_expression` | `() =>` |
+| `recursion` | `functional` | `de quy` | `de quy, de_quy, dequy, recursion` | `recursion` |
+| `database` | `database` | `co so du lieu` | `co so du lieu, co_so_du_lieu, cosodulieu, database` | `database` |
+| `query` | `database` | `truy van` | `truy van, truy_van, truyvan, query` | `query` |
+| `select` | `database` | `chon` | `chon, select` | `SELECT` |
+| `insert` | `database` | `chen` | `chen, insert` | `INSERT` |
+| `transaction` | `database` | `giao dich` | `giao dich, giao_dich, giaodich, transaction` | `transaction` |
+| `compile` | `tooling` | `bien dich` | `bien dich, bien_dich, biendich, compile` | `tsc` |
+| `build` | `tooling` | `xay dung` | `xay dung, xay_dung, xaydung, build` | `tsc` |
+| `run` | `tooling` | `chay` | `chay, run` | `tsx` |
+| `debug_tool` | `tooling` | `go loi cong cu` | `go loi cong cu, go_loi_cong_cu, goloicongcu, debug, debug_tool` | `debugger` |
+| `test_case` | `tooling` | `kiem thu truong hop` | `kiem thu truong hop, kiem_thu_truong_hop, kiemthutruonghop, test case, test_case` | `vitest` |
 
-                ## Minimal example
+## Example
 
-                ```text
-                #nativelang: vietnamese
-#target: typescript
-ham chao(ten):
-    in("Xin chao " + ten)
-                ```
+```text
+// nativelang: vietnamese
+// target: typescript
+ham chao(ten) {
+    in ra("Xin chao " + ten);
+}
+
+neu (dung) {
+    chao("the gioi");
+}
+```

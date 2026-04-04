@@ -1,0 +1,12 @@
+{
+  "scopeName": "source.languagepack.python",
+  "patterns": [
+    {
+      "match": "^(\\s*#\\s*(nativelang|target)\\s*:.*)$",
+      "name": "comment.line.number-sign.languagepack.header"
+    },
+    {
+      "include": "source.python"
+    }
+  ]
+}

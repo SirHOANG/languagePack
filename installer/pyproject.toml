@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=68", "wheel>=0.38"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -11,10 +11,15 @@ requires-python = ">=3.9"
 dependencies = []
 
 [project.scripts]
+languagepack = "languagepack_installer.cli:main"
 languagepack-bootstrap = "languagepack_installer.__main__:main"
 
 [tool.setuptools]
 package-dir = {"" = "."}
+include-package-data = true
 
 [tool.setuptools.packages.find]
 where = ["."]
+
+[tool.setuptools.package-data]
+languagepack_installer = ["data/*.json"]

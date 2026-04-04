@@ -2,11 +2,13 @@
 
 #include <fstream>
 #include <iterator>
+#include <optional>
 #include <sstream>
 #include <stdexcept>
 #include <unordered_map>
 
 #include "nativelang/normalizer.hpp"
+#include "nativelang/utf8.hpp"
 
 namespace nativelang {
 
@@ -56,6 +58,34 @@ std::string strip_utf8_bom(const std::string& input) {
         return input.substr(3);
     }
     return input;
+}
+
+std::optional<std::string> parse_header_directive(
+    const std::string& trimmed,
+    const std::string& comment_prefix,
+    const std::string& key) {
+    if (trimmed.rfind(comment_prefix, 0) != 0) {
+        return std::nullopt;
+    }
+
+    std::size_t cursor = comment_prefix.size();
+    while (cursor < trimmed.size() && std::isspace(static_cast<unsigned char>(trimmed[cursor]))) {
+        ++cursor;
+    }
+
+    if (trimmed.compare(cursor, key.size(), key) != 0) {
+        return std::nullopt;
+    }
+    cursor += key.size();
+
+    while (cursor < trimmed.size() && std::isspace(static_cast<unsigned char>(trimmed[cursor]))) {
+        ++cursor;
+    }
+    if (cursor >= trimmed.size() || trimmed[cursor] != ':') {
+        return std::nullopt;
+    }
+    ++cursor;
+    return trim_copy(trimmed.substr(cursor));
 }
 
 std::vector<Piece> lex_text(
@@ -232,20 +262,12 @@ std::string rewrite_pieces(const std::vector<Piece>& pieces, const TrieNode& tri
     return out.str();
 }
 
-std::string read_file(const std::filesystem::path& path) {
-    std::ifstream input(path, std::ios::binary);
-    if (!input) {
-        throw std::runtime_error("Unable to open source file: " + path.string());
-    }
-    return std::string(std::istreambuf_iterator<char>(input), std::istreambuf_iterator<char>());
-}
-
 }  // namespace
 
 Transpiler::Transpiler(const PackLoader& loader) : loader_(loader) {}
 
 FileMetadata Transpiler::parse_metadata_header(const std::string& input) const {
-    std::istringstream stream(input);
+    std::istringstream stream(utf8::sanitize_copy(input));
     std::ostringstream body;
     FileMetadata metadata;
     bool header_mode = true;
@@ -253,21 +275,23 @@ FileMetadata Transpiler::parse_metadata_header(const std::string& input) const {
 
     while (std::getline(stream, line)) {
         const std::string trimmed = trim_copy(strip_utf8_bom(line));
-        if (header_mode && trimmed.rfind("#nativelang:", 0) == 0) {
-            metadata.source_language = trim_copy(trimmed.substr(std::string("#nativelang:").size()));
-            continue;
-        }
-        if (header_mode && trimmed.rfind("#target:", 0) == 0) {
-            metadata.target_language = trim_copy(trimmed.substr(std::string("#target:").size()));
-            continue;
-        }
-        if (header_mode && trimmed.rfind("//nativelang:", 0) == 0) {
-            metadata.source_language = trim_copy(trimmed.substr(std::string("//nativelang:").size()));
-            continue;
-        }
-        if (header_mode && trimmed.rfind("//target:", 0) == 0) {
-            metadata.target_language = trim_copy(trimmed.substr(std::string("//target:").size()));
-            continue;
+        if (header_mode) {
+            if (const auto value = parse_header_directive(trimmed, "#", "nativelang")) {
+                metadata.source_language = *value;
+                continue;
+            }
+            if (const auto value = parse_header_directive(trimmed, "#", "target")) {
+                metadata.target_language = *value;
+                continue;
+            }
+            if (const auto value = parse_header_directive(trimmed, "//", "nativelang")) {
+                metadata.source_language = *value;
+                continue;
+            }
+            if (const auto value = parse_header_directive(trimmed, "//", "target")) {
+                metadata.target_language = *value;
+                continue;
+            }
         }
         header_mode = false;
         body << line;
@@ -295,12 +319,12 @@ TranspileResult Transpiler::transpile_text(
     const auto target = loader_.load_target(target_id);
     const Normalizer normalizer;
     const auto trie = build_lookup_trie(source, target, normalizer);
-    const auto pieces = lex_text(metadata.body, target.line_comments, target.block_comments, normalizer);
+    const auto pieces = lex_text(utf8::sanitize_copy(metadata.body), target.line_comments, target.block_comments, normalizer);
 
     TranspileResult result;
     result.source_language = source.id;
     result.target_language = target.id;
-    result.output = rewrite_pieces(pieces, trie);
+    result.output = utf8::sanitize_copy(rewrite_pieces(pieces, trie));
     result.output_extension = target.output_extension;
     return result;
 }
@@ -309,7 +333,7 @@ TranspileResult Transpiler::transpile_file(
     const std::filesystem::path& input_file,
     const std::string& source_language,
     const std::string& target_language) const {
-    return transpile_text(read_file(input_file), source_language, target_language);
+    return transpile_text(utf8::read_text_file(input_file), source_language, target_language);
 }
 
 }  // namespace nativelang

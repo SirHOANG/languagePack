@@ -4,549 +4,37 @@ import json
 import textwrap
 from pathlib import Path
 
+try:
+    from language_data import SOURCE_LANGUAGES, SYNTAX_CONCEPTS, TARGET_LANGUAGES, localized_name_for_concept
+    from lexicon_engine import (
+        CATEGORY_COUNTS,
+        FOCUS_LANGUAGE_IDS,
+        LEXICON_CONCEPTS,
+        LEXICON_IDS,
+        LEXICON_INDEX,
+        SAMPLE_CONCEPTS,
+        global_lexicon_database,
+        source_lexicon_entry,
+        target_lexicon_entry,
+        target_term_for_concept,
+    )
+except ModuleNotFoundError:
+    from tools.language_data import SOURCE_LANGUAGES, SYNTAX_CONCEPTS, TARGET_LANGUAGES, localized_name_for_concept
+    from tools.lexicon_engine import (
+        CATEGORY_COUNTS,
+        FOCUS_LANGUAGE_IDS,
+        LEXICON_CONCEPTS,
+        LEXICON_IDS,
+        LEXICON_INDEX,
+        SAMPLE_CONCEPTS,
+        global_lexicon_database,
+        source_lexicon_entry,
+        target_lexicon_entry,
+        target_term_for_concept,
+    )
+
 
 ROOT = Path(__file__).resolve().parent.parent
-
-
-def pack(native_name, english_name, short_code, aliases, concepts):
-    return {
-        "native_name": native_name,
-        "english_name": english_name,
-        "short_code": short_code,
-        "aliases": aliases,
-        "concepts": concepts,
-    }
-
-
-SOURCE_PACKS = {
-    "vietnamese": pack(
-        "Tiếng Việt",
-        "Vietnamese",
-        "v",
-        ["vietnamese", "tiếng việt", "tieng viet", "viet", "vi"],
-        {
-            "print": ["in", "in ra", "in_ra"],
-            "input": ["nhap", "nhap vao"],
-            "if": ["neu"],
-            "else": ["khac", "neu khong"],
-            "for": ["cho", "voi moi"],
-            "while": ["trong khi", "trong_khi"],
-            "function": ["ham"],
-            "return": ["tra ve", "tra_ve"],
-            "import": ["nhap tu", "nhap_tu"],
-            "true": ["dung"],
-            "false": ["sai"],
-            "null": ["rong", "khong co"],
-            "and": ["va"],
-            "or": ["hoac"],
-            "not": ["khong"],
-            "in": ["trong"],
-            "is": ["la"],
-            "length": ["do dai", "do_dai"],
-            "type": ["kieu"],
-            "range": ["pham vi", "pham_vi"],
-            "append": ["them"],
-            "remove": ["xoa"],
-            "try": ["thu"],
-            "catch": ["bat"],
-            "class": ["lop"],
-        },
-    ),
-    "portuguese": pack(
-        "Português",
-        "Portuguese",
-        "p",
-        ["portuguese", "português", "portugues", "pt", "brasil"],
-        {
-            "print": ["imprimir"],
-            "input": ["entrada"],
-            "if": ["se"],
-            "else": ["senao", "senão"],
-            "for": ["para"],
-            "while": ["enquanto"],
-            "function": ["funcao", "função"],
-            "return": ["retornar"],
-            "import": ["importar"],
-            "true": ["verdadeiro"],
-            "false": ["falso"],
-            "null": ["nulo"],
-            "and": ["e"],
-            "or": ["ou"],
-            "not": ["nao", "não"],
-            "in": ["em"],
-            "is": ["eh", "é"],
-            "length": ["tamanho"],
-            "type": ["tipo"],
-            "range": ["intervalo"],
-            "append": ["adicionar"],
-            "remove": ["remover"],
-            "try": ["tentar"],
-            "catch": ["capturar"],
-            "class": ["classe"],
-        },
-    ),
-    "spanish": pack(
-        "Español",
-        "Spanish",
-        "s",
-        ["spanish", "español", "espanol", "es"],
-        {
-            "print": ["imprimir"],
-            "input": ["entrada"],
-            "if": ["si", "sí"],
-            "else": ["sino"],
-            "for": ["para"],
-            "while": ["mientras"],
-            "function": ["funcion", "función"],
-            "return": ["devolver"],
-            "import": ["importar"],
-            "true": ["verdadero"],
-            "false": ["falso"],
-            "null": ["nulo"],
-            "and": ["y"],
-            "or": ["o"],
-            "not": ["no"],
-            "in": ["en"],
-            "is": ["es"],
-            "length": ["longitud"],
-            "type": ["tipo"],
-            "range": ["rango"],
-            "append": ["agregar"],
-            "remove": ["eliminar"],
-            "try": ["intentar"],
-            "catch": ["capturar"],
-            "class": ["clase"],
-        },
-    ),
-    "chinese-simplified": pack(
-        "中文",
-        "Chinese (Simplified)",
-        "c",
-        ["chinese", "simplified chinese", "中文", "zh", "zh-cn"],
-        {
-            "print": ["打印"],
-            "input": ["输入"],
-            "if": ["如果"],
-            "else": ["否则"],
-            "for": ["为"],
-            "while": ["当"],
-            "function": ["函数"],
-            "return": ["返回"],
-            "import": ["导入"],
-            "true": ["真"],
-            "false": ["假"],
-            "null": ["空"],
-            "and": ["和"],
-            "or": ["或"],
-            "not": ["非"],
-            "in": ["在"],
-            "is": ["是"],
-            "length": ["长度"],
-            "type": ["类型"],
-            "range": ["范围"],
-            "append": ["添加"],
-            "remove": ["删除"],
-            "try": ["尝试"],
-            "catch": ["捕获"],
-            "class": ["类"],
-        },
-    ),
-    "chinese-traditional": pack(
-        "繁體中文",
-        "Chinese (Traditional)",
-        "ct",
-        ["traditional chinese", "繁體中文", "zh-tw"],
-        {
-            "print": ["列印"],
-            "input": ["輸入"],
-            "if": ["如果"],
-            "else": ["否則"],
-            "for": ["為"],
-            "while": ["當"],
-            "function": ["函數"],
-            "return": ["返回"],
-            "import": ["匯入"],
-            "true": ["真"],
-            "false": ["假"],
-            "null": ["空"],
-            "and": ["和"],
-            "or": ["或"],
-            "not": ["非"],
-            "in": ["在"],
-            "is": ["是"],
-            "length": ["長度"],
-            "type": ["類型"],
-            "range": ["範圍"],
-            "append": ["新增"],
-            "remove": ["刪除"],
-            "try": ["嘗試"],
-            "catch": ["捕獲"],
-            "class": ["類"],
-        },
-    ),
-    "japanese": pack(
-        "日本語",
-        "Japanese",
-        "j",
-        ["japanese", "日本語", "ja"],
-        {
-            "print": ["表示", "表示する"],
-            "input": ["入力"],
-            "if": ["もし"],
-            "else": ["それ以外"],
-            "for": ["ため"],
-            "while": ["間"],
-            "function": ["関数"],
-            "return": ["戻す"],
-            "import": ["取込", "取り込む"],
-            "true": ["真"],
-            "false": ["偽"],
-            "null": ["無"],
-            "and": ["かつ"],
-            "or": ["または"],
-            "not": ["ない"],
-            "in": ["中"],
-            "is": ["です"],
-            "length": ["長さ"],
-            "type": ["型"],
-            "range": ["範囲"],
-            "append": ["追加"],
-            "remove": ["削除"],
-            "try": ["試す"],
-            "catch": ["捕まえる"],
-            "class": ["クラス"],
-        },
-    ),
-    "korean": pack(
-        "한국어",
-        "Korean",
-        "k",
-        ["korean", "한국어", "ko"],
-        {
-            "print": ["출력"],
-            "input": ["입력"],
-            "if": ["만약"],
-            "else": ["아니면"],
-            "for": ["반복"],
-            "while": ["동안"],
-            "function": ["함수"],
-            "return": ["반환"],
-            "import": ["가져오기"],
-            "true": ["참"],
-            "false": ["거짓"],
-            "null": ["널"],
-            "and": ["그리고"],
-            "or": ["또는"],
-            "not": ["아니다"],
-            "in": ["안에"],
-            "is": ["이다"],
-            "length": ["길이"],
-            "type": ["유형"],
-            "range": ["범위"],
-            "append": ["추가"],
-            "remove": ["제거"],
-            "try": ["시도"],
-            "catch": ["잡기"],
-            "class": ["클래스"],
-        },
-    ),
-    "arabic": pack(
-        "العربية",
-        "Arabic",
-        "a",
-        ["arabic", "العربية", "ar"],
-        {
-            "print": ["اطبع"],
-            "input": ["ادخال"],
-            "if": ["اذا"],
-            "else": ["والا"],
-            "for": ["لاجل"],
-            "while": ["بينما"],
-            "function": ["دالة"],
-            "return": ["ارجع"],
-            "import": ["استورد"],
-            "true": ["صحيح"],
-            "false": ["خطأ"],
-            "null": ["فارغ"],
-            "and": ["و"],
-            "or": ["او"],
-            "not": ["ليس"],
-            "in": ["في"],
-            "is": ["هو"],
-            "length": ["طول"],
-            "type": ["نوع"],
-            "range": ["مدى"],
-            "append": ["اضف"],
-            "remove": ["ازل"],
-            "try": ["حاول"],
-            "catch": ["امسك"],
-            "class": ["صنف"],
-        },
-    ),
-    "french": pack(
-        "Français",
-        "French",
-        "f",
-        ["french", "français", "francais", "fr"],
-        {
-            "print": ["afficher", "imprimer"],
-            "input": ["entree", "entrée"],
-            "if": ["si"],
-            "else": ["sinon"],
-            "for": ["pour"],
-            "while": ["tant que", "tant_que"],
-            "function": ["fonction"],
-            "return": ["retourner"],
-            "import": ["importer"],
-            "true": ["vrai"],
-            "false": ["faux"],
-            "null": ["nul"],
-            "and": ["et"],
-            "or": ["ou"],
-            "not": ["non"],
-            "in": ["dans"],
-            "is": ["est"],
-            "length": ["longueur"],
-            "type": ["type"],
-            "range": ["plage"],
-            "append": ["ajouter"],
-            "remove": ["supprimer"],
-            "try": ["essayer"],
-            "catch": ["attraper"],
-            "class": ["classe"],
-        },
-    ),
-    "german": pack(
-        "Deutsch",
-        "German",
-        "g",
-        ["german", "deutsch", "de"],
-        {
-            "print": ["drucken", "ausgeben"],
-            "input": ["eingabe"],
-            "if": ["wenn"],
-            "else": ["sonst"],
-            "for": ["fuer", "für"],
-            "while": ["waehrend", "während"],
-            "function": ["funktion"],
-            "return": ["zurueck", "zurück"],
-            "import": ["importieren"],
-            "true": ["wahr"],
-            "false": ["falsch"],
-            "null": ["null"],
-            "and": ["und"],
-            "or": ["oder"],
-            "not": ["nicht"],
-            "in": ["in"],
-            "is": ["ist"],
-            "length": ["laenge", "länge"],
-            "type": ["typ"],
-            "range": ["bereich"],
-            "append": ["anfuegen", "anfügen"],
-            "remove": ["entfernen"],
-            "try": ["versuchen"],
-            "catch": ["fangen"],
-            "class": ["klasse"],
-        },
-    ),
-    "russian": pack(
-        "Русский",
-        "Russian",
-        "r",
-        ["russian", "русский", "ru"],
-        {
-            "print": ["печать"],
-            "input": ["ввод"],
-            "if": ["если"],
-            "else": ["иначе"],
-            "for": ["для"],
-            "while": ["пока"],
-            "function": ["функция"],
-            "return": ["вернуть"],
-            "import": ["импорт"],
-            "true": ["истина"],
-            "false": ["ложь"],
-            "null": ["ноль"],
-            "and": ["и"],
-            "or": ["или"],
-            "not": ["не"],
-            "in": ["в"],
-            "is": ["есть"],
-            "length": ["длина"],
-            "type": ["тип"],
-            "range": ["диапазон"],
-            "append": ["добавить"],
-            "remove": ["удалить"],
-            "try": ["попробовать"],
-            "catch": ["поймать"],
-            "class": ["класс"],
-        },
-    ),
-}
-
-
-TARGET_PACKS = {
-    "python": {
-        "display_name": "Python",
-        "output_extension": ".py",
-        "runtime_commands": ["python"],
-        "line_comments": ["#"],
-        "block_comments": [],
-        "concepts": {"print": "print", "input": "input", "if": "if", "else": "else", "for": "for", "while": "while", "function": "def", "return": "return", "import": "import", "true": "True", "false": "False", "null": "None", "and": "and", "or": "or", "not": "not", "in": "in", "is": "is", "length": "len", "type": "type", "range": "range", "append": "append", "remove": "remove", "try": "try", "catch": "except", "class": "class"},
-    },
-    "javascript": {
-        "display_name": "JavaScript",
-        "output_extension": ".js",
-        "runtime_commands": ["node"],
-        "line_comments": ["//"],
-        "block_comments": [["/*", "*/"]],
-        "concepts": {"print": "console.log", "input": "prompt", "if": "if", "else": "else", "for": "for", "while": "while", "function": "function", "return": "return", "import": "import", "true": "true", "false": "false", "null": "null", "and": "&&", "or": "||", "not": "!", "in": "in", "is": "===", "length": "length", "type": "typeof", "range": "range", "append": "push", "remove": "splice", "try": "try", "catch": "catch", "class": "class"},
-    },
-    "typescript": {
-        "display_name": "TypeScript",
-        "output_extension": ".ts",
-        "runtime_commands": ["node"],
-        "line_comments": ["//"],
-        "block_comments": [["/*", "*/"]],
-        "concepts": {"print": "console.log", "input": "prompt", "if": "if", "else": "else", "for": "for", "while": "while", "function": "function", "return": "return", "import": "import", "true": "true", "false": "false", "null": "null", "and": "&&", "or": "||", "not": "!", "in": "in", "is": "===", "length": "length", "type": "typeof", "range": "range", "append": "push", "remove": "splice", "try": "try", "catch": "catch", "class": "class"},
-    },
-    "lua": {
-        "display_name": "Lua",
-        "output_extension": ".lua",
-        "runtime_commands": ["lua"],
-        "line_comments": ["--"],
-        "block_comments": [["--[[", "]]"]],
-        "concepts": {"print": "print", "input": "io.read", "if": "if", "else": "else", "for": "for", "while": "while", "function": "function", "return": "return", "import": "require", "true": "true", "false": "false", "null": "nil", "and": "and", "or": "or", "not": "not", "in": "in", "is": "==", "length": "#", "type": "type", "range": "range", "append": "table.insert", "remove": "table.remove", "try": "pcall", "catch": "xpcall", "class": "class"},
-    },
-    "java": {
-        "display_name": "Java",
-        "output_extension": ".java",
-        "runtime_commands": ["java"],
-        "line_comments": ["//"],
-        "block_comments": [["/*", "*/"]],
-        "concepts": {"print": "System.out.println", "input": "scanner.nextLine", "if": "if", "else": "else", "for": "for", "while": "while", "function": "void", "return": "return", "import": "import", "true": "true", "false": "false", "null": "null", "and": "&&", "or": "||", "not": "!", "in": "in", "is": "==", "length": "length", "type": "getClass", "range": "IntStream.range", "append": "add", "remove": "remove", "try": "try", "catch": "catch", "class": "class"},
-    },
-    "c": {
-        "display_name": "C",
-        "output_extension": ".c",
-        "runtime_commands": [],
-        "line_comments": ["//"],
-        "block_comments": [["/*", "*/"]],
-        "concepts": {"print": "printf", "input": "scanf", "if": "if", "else": "else", "for": "for", "while": "while", "function": "void", "return": "return", "import": "#include", "true": "1", "false": "0", "null": "NULL", "and": "&&", "or": "||", "not": "!", "in": "in", "is": "==", "length": "strlen", "type": "typeof", "range": "range", "append": "append", "remove": "remove", "try": "try", "catch": "catch", "class": "struct"},
-    },
-    "cpp": {
-        "display_name": "C++",
-        "output_extension": ".cpp",
-        "runtime_commands": [],
-        "line_comments": ["//"],
-        "block_comments": [["/*", "*/"]],
-        "concepts": {"print": "std::cout", "input": "std::cin", "if": "if", "else": "else", "for": "for", "while": "while", "function": "auto", "return": "return", "import": "#include", "true": "true", "false": "false", "null": "nullptr", "and": "&&", "or": "||", "not": "!", "in": "in", "is": "==", "length": "size", "type": "typeid", "range": "range", "append": "push_back", "remove": "erase", "try": "try", "catch": "catch", "class": "class"},
-    },
-    "csharp": {
-        "display_name": "C#",
-        "output_extension": ".cs",
-        "runtime_commands": ["dotnet"],
-        "line_comments": ["//"],
-        "block_comments": [["/*", "*/"]],
-        "concepts": {"print": "Console.WriteLine", "input": "Console.ReadLine", "if": "if", "else": "else", "for": "for", "while": "while", "function": "void", "return": "return", "import": "using", "true": "true", "false": "false", "null": "null", "and": "&&", "or": "||", "not": "!", "in": "in", "is": "is", "length": "Length", "type": "GetType", "range": "Enumerable.Range", "append": "Add", "remove": "Remove", "try": "try", "catch": "catch", "class": "class"},
-    },
-    "go": {
-        "display_name": "Go",
-        "output_extension": ".go",
-        "runtime_commands": ["go"],
-        "line_comments": ["//"],
-        "block_comments": [["/*", "*/"]],
-        "concepts": {"print": "fmt.Println", "input": "fmt.Scanln", "if": "if", "else": "else", "for": "for", "while": "for", "function": "func", "return": "return", "import": "import", "true": "true", "false": "false", "null": "nil", "and": "&&", "or": "||", "not": "!", "in": "range", "is": "==", "length": "len", "type": "any", "range": "range", "append": "append", "remove": "remove", "try": "defer", "catch": "recover", "class": "struct"},
-    },
-    "rust": {
-        "display_name": "Rust",
-        "output_extension": ".rs",
-        "runtime_commands": ["cargo"],
-        "line_comments": ["//"],
-        "block_comments": [["/*", "*/"]],
-        "concepts": {"print": "println!", "input": "read_line", "if": "if", "else": "else", "for": "for", "while": "while", "function": "fn", "return": "return", "import": "use", "true": "true", "false": "false", "null": "None", "and": "&&", "or": "||", "not": "!", "in": "in", "is": "==", "length": "len", "type": "type_of", "range": "..", "append": "push", "remove": "remove", "try": "match", "catch": "unwrap_or_else", "class": "struct"},
-    },
-    "ruby": {
-        "display_name": "Ruby",
-        "output_extension": ".rb",
-        "runtime_commands": ["ruby"],
-        "line_comments": ["#"],
-        "block_comments": [["=begin", "=end"]],
-        "concepts": {"print": "puts", "input": "gets", "if": "if", "else": "else", "for": "for", "while": "while", "function": "def", "return": "return", "import": "require", "true": "true", "false": "false", "null": "nil", "and": "and", "or": "or", "not": "not", "in": "in", "is": "==", "length": "length", "type": "class", "range": "..", "append": "push", "remove": "delete", "try": "begin", "catch": "rescue", "class": "class"},
-    },
-    "php": {
-        "display_name": "PHP",
-        "output_extension": ".php",
-        "runtime_commands": ["php"],
-        "line_comments": ["//", "#"],
-        "block_comments": [["/*", "*/"]],
-        "concepts": {"print": "echo", "input": "readline", "if": "if", "else": "else", "for": "for", "while": "while", "function": "function", "return": "return", "import": "include", "true": "true", "false": "false", "null": "null", "and": "&&", "or": "||", "not": "!", "in": "in_array", "is": "===", "length": "count", "type": "gettype", "range": "range", "append": "array_push", "remove": "unset", "try": "try", "catch": "catch", "class": "class"},
-    },
-    "swift": {
-        "display_name": "Swift",
-        "output_extension": ".swift",
-        "runtime_commands": ["swift"],
-        "line_comments": ["//"],
-        "block_comments": [["/*", "*/"]],
-        "concepts": {"print": "print", "input": "readLine", "if": "if", "else": "else", "for": "for", "while": "while", "function": "func", "return": "return", "import": "import", "true": "true", "false": "false", "null": "nil", "and": "&&", "or": "||", "not": "!", "in": "in", "is": "is", "length": "count", "type": "type(of:)", "range": "...", "append": "append", "remove": "remove", "try": "do", "catch": "catch", "class": "class"},
-    },
-    "kotlin": {
-        "display_name": "Kotlin",
-        "output_extension": ".kt",
-        "runtime_commands": ["kotlin"],
-        "line_comments": ["//"],
-        "block_comments": [["/*", "*/"]],
-        "concepts": {"print": "println", "input": "readLine", "if": "if", "else": "else", "for": "for", "while": "while", "function": "fun", "return": "return", "import": "import", "true": "true", "false": "false", "null": "null", "and": "&&", "or": "||", "not": "!", "in": "in", "is": "is", "length": "length", "type": "::class", "range": "..", "append": "add", "remove": "remove", "try": "try", "catch": "catch", "class": "class"},
-    },
-    "r": {
-        "display_name": "R",
-        "output_extension": ".R",
-        "runtime_commands": ["Rscript"],
-        "line_comments": ["#"],
-        "block_comments": [],
-        "concepts": {"print": "print", "input": "readline", "if": "if", "else": "else", "for": "for", "while": "while", "function": "function", "return": "return", "import": "library", "true": "TRUE", "false": "FALSE", "null": "NULL", "and": "&", "or": "|", "not": "!", "in": "%in%", "is": "inherits", "length": "length", "type": "class", "range": "seq", "append": "append", "remove": "rm", "try": "tryCatch", "catch": "error", "class": "setClass"},
-    },
-    "dart": {
-        "display_name": "Dart",
-        "output_extension": ".dart",
-        "runtime_commands": ["dart"],
-        "line_comments": ["//"],
-        "block_comments": [["/*", "*/"]],
-        "concepts": {"print": "print", "input": "stdin.readLineSync", "if": "if", "else": "else", "for": "for", "while": "while", "function": "void", "return": "return", "import": "import", "true": "true", "false": "false", "null": "null", "and": "&&", "or": "||", "not": "!", "in": "in", "is": "is", "length": "length", "type": "runtimeType", "range": "List.generate", "append": "add", "remove": "remove", "try": "try", "catch": "catch", "class": "class"},
-    },
-    "perl": {
-        "display_name": "Perl",
-        "output_extension": ".pl",
-        "runtime_commands": ["perl"],
-        "line_comments": ["#"],
-        "block_comments": [],
-        "concepts": {"print": "print", "input": "<STDIN>", "if": "if", "else": "else", "for": "for", "while": "while", "function": "sub", "return": "return", "import": "use", "true": "1", "false": "0", "null": "undef", "and": "and", "or": "or", "not": "not", "in": "grep", "is": "eq", "length": "length", "type": "ref", "range": "..", "append": "push", "remove": "splice", "try": "eval", "catch": "catch", "class": "package"},
-    },
-    "haskell": {
-        "display_name": "Haskell",
-        "output_extension": ".hs",
-        "runtime_commands": ["runghc"],
-        "line_comments": ["--"],
-        "block_comments": [["{-", "-}"]],
-        "concepts": {"print": "putStrLn", "input": "getLine", "if": "if", "else": "else", "for": "forM_", "while": "whileM", "function": "let", "return": "return", "import": "import", "true": "True", "false": "False", "null": "Nothing", "and": "&&", "or": "||", "not": "not", "in": "in", "is": "==", "length": "length", "type": "::", "range": "..", "append": "++", "remove": "delete", "try": "try", "catch": "catch", "class": "data"},
-    },
-    "scala": {
-        "display_name": "Scala",
-        "output_extension": ".scala",
-        "runtime_commands": ["scala"],
-        "line_comments": ["//"],
-        "block_comments": [["/*", "*/"]],
-        "concepts": {"print": "println", "input": "scala.io.StdIn.readLine", "if": "if", "else": "else", "for": "for", "while": "while", "function": "def", "return": "return", "import": "import", "true": "true", "false": "false", "null": "null", "and": "&&", "or": "||", "not": "!", "in": "in", "is": "isInstanceOf", "length": "length", "type": "getClass", "range": "Range", "append": "append", "remove": "remove", "try": "try", "catch": "catch", "class": "class"},
-    },
-    "bash": {
-        "display_name": "Bash",
-        "output_extension": ".sh",
-        "runtime_commands": ["bash"],
-        "line_comments": ["#"],
-        "block_comments": [],
-        "concepts": {"print": "echo", "input": "read", "if": "if", "else": "else", "for": "for", "while": "while", "function": "function", "return": "return", "import": "source", "true": "true", "false": "false", "null": "\"\"", "and": "&&", "or": "||", "not": "!", "in": "in", "is": "==", "length": "${#}", "type": "type", "range": "seq", "append": "+=", "remove": "unset", "try": "set -e", "catch": "trap", "class": "class"},
-    },
-}
 
 
 def write_json(path: Path, data) -> None:
@@ -554,132 +42,464 @@ def write_json(path: Path, data) -> None:
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def source_glossary(language_id: str, language: dict) -> list[dict]:
+    return [source_lexicon_entry(language_id, language, concept_id) for concept_id in LEXICON_IDS]
+
+
+def target_glossary(target_id: str, target: dict) -> list[dict]:
+    return [target_lexicon_entry(target_id, target, concept_id) for concept_id in LEXICON_IDS]
+
+
 def example_extension(source_id: str, target_id: str) -> str:
-    return f".{SOURCE_PACKS[source_id]['short_code']}{TARGET_PACKS[target_id]['output_extension'].lstrip('.')}"
+    del source_id
+    return TARGET_LANGUAGES[target_id]["output_extension"]
+
+
+def header_prefix(target_id: str) -> str:
+    target = TARGET_LANGUAGES[target_id]
+    if "//" in target["line_comments"]:
+        return "//"
+    return "#"
+
+
+def build_catalog() -> None:
+    catalog = [
+        {
+            "id": concept["id"],
+            "category": concept["category"],
+            "domain": concept["domain"],
+            "contexts": concept["contexts"],
+            "syntax_enabled": concept["syntax_enabled"],
+            "execution_tier": concept["execution_tier"],
+            "english_term": concept["english_term"],
+            "description": concept["description"],
+        }
+        for concept in LEXICON_CONCEPTS
+    ]
+    write_json(
+        ROOT / "lang" / "catalog.json",
+        {"metadata": {"concept_count": len(LEXICON_CONCEPTS), "categories": CATEGORY_COUNTS}, "concepts": catalog},
+    )
+    write_json(ROOT / "lang" / "lexicon.json", global_lexicon_database())
 
 
 def build_index() -> None:
     index = {
         "sources": [
             {
-                "id": source_id,
-                "english_name": pack_data["english_name"],
-                "native_name": pack_data["native_name"],
-                "aliases": pack_data["aliases"],
-                "short_code": pack_data["short_code"],
+                "id": language_id,
+                "english_name": language["english_name"],
+                "native_name": language["native_name"],
+                "aliases": language["aliases"],
+                "short_code": language["short_code"],
+                "script": language["script"],
+                "regions": language["regions"],
+                "vocabulary_terms": len(LEXICON_CONCEPTS),
             }
-            for source_id, pack_data in SOURCE_PACKS.items()
+            for language_id, language in SOURCE_LANGUAGES.items()
         ],
-        "targets": list(TARGET_PACKS.keys()),
+        "targets": list(TARGET_LANGUAGES.keys()),
+        "lexicon": {
+            "concepts": len(LEXICON_CONCEPTS),
+            "focus_languages": FOCUS_LANGUAGE_IDS,
+            "categories": CATEGORY_COUNTS,
+        },
     }
     write_json(ROOT / "lang" / "index.json", index)
+    write_json(ROOT / "installer" / "languagepack_installer" / "data" / "index.json", index)
 
 
 def build_source_packs() -> None:
-    for source_id, pack_data in SOURCE_PACKS.items():
-        payload = {
-            "id": source_id,
-            "native_name": pack_data["native_name"],
-            "english_name": pack_data["english_name"],
-            "short_code": pack_data["short_code"],
-            "aliases": pack_data["aliases"],
-            "concepts": pack_data["concepts"],
+    for language_id, language in SOURCE_LANGUAGES.items():
+        concepts = {
+            concept_id: localized_name_for_concept(language, concept_id)[1]
+            for concept_id in SYNTAX_CONCEPTS
         }
-        write_json(ROOT / "lang" / "sources" / f"{source_id}.json", payload)
+        payload = {
+            "id": language_id,
+            "native_name": language["native_name"],
+            "english_name": language["english_name"],
+            "short_code": language["short_code"],
+            "aliases": language["aliases"],
+            "script": language["script"],
+            "regions": language["regions"],
+            "concepts": concepts,
+            "glossary": source_glossary(language_id, language),
+            "lexicon_stats": {"concepts": len(LEXICON_CONCEPTS), "categories": CATEGORY_COUNTS},
+            "messages": language["messages"],
+            "example": language["example"],
+            "readme": {
+                "summary": language["summary"],
+                "reference": f"docs/{language_id}/reference.md",
+            },
+        }
+        write_json(ROOT / "lang" / "sources" / f"{language_id}.json", payload)
 
 
 def build_target_packs() -> None:
-    for target_id, pack_data in TARGET_PACKS.items():
-        payload = {"id": target_id, **pack_data}
+    for target_id, target in TARGET_LANGUAGES.items():
+        payload = {
+            "id": target_id,
+            "display_name": target["display_name"],
+            "output_extension": target["output_extension"],
+            "runtime_family": target["runtime_family"],
+            "runtime_commands": target["runtime_commands"],
+            "line_comments": target["line_comments"],
+            "block_comments": target["block_comments"],
+            "concepts": target["concepts"],
+            "glossary": target_glossary(target_id, target),
+            "lexicon_stats": {"concepts": len(LEXICON_CONCEPTS), "categories": CATEGORY_COUNTS},
+        }
         write_json(ROOT / "lang" / "targets" / f"{target_id}.json", payload)
 
 
-def build_docs() -> None:
-    for source_id, source_data in SOURCE_PACKS.items():
-        for target_id, target_data in TARGET_PACKS.items():
+def hello_example(language_id: str, language: dict, target_id: str) -> str:
+    function_term = localized_name_for_concept(language, "function")[0]
+    print_term = localized_name_for_concept(language, "print")[0]
+    if_term = localized_name_for_concept(language, "if")[0]
+    true_term = localized_name_for_concept(language, "true")[0]
+    prefix = header_prefix(target_id)
+    function_name = language["example"]["function_name"]
+    parameter_name = language["example"]["parameter_name"]
+    greeting_prefix = json.dumps(language["example"]["greeting_prefix"], ensure_ascii=False)
+    example_argument = json.dumps(language["example"]["example_argument"], ensure_ascii=False)
+    return textwrap.dedent(
+        f"""
+        {prefix} nativelang: {language_id}
+        {prefix} target: {target_id}
+        {function_term} {function_name}({parameter_name}):
+            {print_term}({greeting_prefix} + {parameter_name})
+
+        {if_term} {true_term}:
+            {function_name}({example_argument})
+        """
+    ).strip()
+
+
+def build_language_reference_docs() -> None:
+    for language_id, language in SOURCE_LANGUAGES.items():
+        rows = []
+        for concept_id in LEXICON_IDS:
+            entry = source_lexicon_entry(language_id, language, concept_id)
+            rows.append(
+                f"| `{concept_id}` | `{entry['category']}` | `{entry['domain']}` | `{entry['english_term']}` | `{entry['localized_term']}` | `{', '.join(entry['aliases'])}` | `{entry['execution_tier']}` | {entry['description']} |"
+            )
+        rows_text = "\n".join(rows)
+
+        content = textwrap.dedent(
+            f"""# {language['native_name']} Reference
+
+{language['summary']}
+
+Vocabulary coverage: `{len(LEXICON_CONCEPTS)}` concepts.
+
+| Concept | Category | Domain | English | Native term | Aliases | Tier | Description |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+{rows_text}
+
+## Quick Example
+
+```text
+{hello_example(language_id, language, "python")}
+```"""
+        ).strip() + "\n"
+
+        path = ROOT / "docs" / language_id / "reference.md"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(content, encoding="utf-8")
+
+
+def build_target_pair_docs() -> None:
+    for language_id, language in SOURCE_LANGUAGES.items():
+        for target_id, target in TARGET_LANGUAGES.items():
             rows = []
-            for concept in ["print", "if", "else", "function", "return", "class", "try", "catch"]:
-                alias = source_data["concepts"][concept][0]
-                target = target_data["concepts"][concept]
-                rows.append(f"| `{concept}` | `{alias}` | `{target}` |")
+            for concept_id in SAMPLE_CONCEPTS:
+                source_entry = source_lexicon_entry(language_id, language, concept_id)
+                rows.append(
+                    f"| `{concept_id}` | `{source_entry['category']}` | `{source_entry['localized_term']}` | `{', '.join(source_entry['aliases'])}` | `{target_term_for_concept(target_id, concept_id)}` |"
+                )
             rows_text = "\n".join(rows)
 
-            example = textwrap.dedent(
-                f"""
-                #nativelang: {source_id}
-                #target: {target_id}
-                {source_data['concepts']['function'][0]} chao(ten):
-                    {source_data['concepts']['print'][0]}("Xin chao " + ten)
-                """
-            ).strip()
-
             content = textwrap.dedent(
-                f"""
-                # {source_data['native_name']} -> {target_data['display_name']}
+                f"""# {language['native_name']} -> {target['display_name']}
 
-                NativeLang seed reference for writing {source_data['english_name']} syntax that transpiles to {target_data['display_name']}.
+{language['summary']}
 
-                File extension: `{example_extension(source_id, target_id)}`
+Real source file extension: `{example_extension(language_id, target_id)}`
 
-                | Concept | Native alias | {target_data['display_name']} output |
-                | --- | --- | --- |
-                {rows_text}
+| Concept | Category | Native term | Aliases | {target['display_name']} output |
+| --- | --- | --- | --- | --- |
+{rows_text}
 
-                ## Minimal example
+## Example
 
-                ```text
-                {example}
-                ```
-                """
+```text
+{hello_example(language_id, language, target_id)}
+```"""
             ).strip() + "\n"
 
-            doc_path = ROOT / "docs" / source_id / f"{target_id}.md"
-            doc_path.parent.mkdir(parents=True, exist_ok=True)
-            doc_path.write_text(content, encoding="utf-8")
+            path = ROOT / "docs" / language_id / f"{target_id}.md"
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(content, encoding="utf-8")
+
+
+def build_languages_doc() -> None:
+    rows = []
+    for language_id, language in SOURCE_LANGUAGES.items():
+        rows.append(
+            f"| `{language_id}` | {language['native_name']} | {language['english_name']} | {language['script']} | {', '.join(language['regions'])} | [reference](docs/{language_id}/reference.md) |"
+        )
+    rows_text = "\n".join(rows)
+
+    content = textwrap.dedent(
+        f"""# Language Strategy
+
+NativeLang currently ships `{len(SOURCE_LANGUAGES)}` source-language packs. Every pack includes:
+- a syntax alias map for executable keywords and built-ins
+- a `{len(LEXICON_CONCEPTS)}` term glossary for documentation and translation
+- localized setup messages
+- per-target reference docs
+
+| ID | Native name | English name | Script | Regions | Reference |
+| --- | --- | --- | --- | --- | --- |
+{rows_text}"""
+    ).strip() + "\n"
+    (ROOT / "docs" / "languages.md").write_text(content, encoding="utf-8")
+
+
+def build_lexicon_engine_docs() -> None:
+    lexicon_database = global_lexicon_database()
+    category_rows = "\n".join(
+        f"| `{category}` | `{count}` |" for category, count in CATEGORY_COUNTS.items()
+    )
+
+    schema_example = {
+        "id": "request",
+        "category": "networking",
+        "domain": "networking",
+        "contexts": ["networking", "transport", "http", "request"],
+        "english_term": "request",
+        "description": "Networking concept for request.",
+        "syntax_enabled": False,
+        "execution_tier": "lexicon",
+        "languages": {
+            language_id: lexicon_database["concepts"][LEXICON_IDS.index("request")]["languages"][language_id]
+            for language_id in FOCUS_LANGUAGE_IDS[:5]
+        },
+        "targets": {
+            target_id: target_term_for_concept(target_id, "request")
+            for target_id in ["python", "javascript", "java", "bash", "go"]
+        },
+    }
+
+    content = textwrap.dedent(
+        f"""# Lexicon Engine
+
+LanguagePack now separates the executable transpiler alias table from the broader programming dictionary.
+
+## Current Scale
+
+- Total concepts: `{len(LEXICON_CONCEPTS)}`
+- Focus human-language mappings per concept in `lang/lexicon.json`: `{len(FOCUS_LANGUAGE_IDS)}`
+- Target language mappings per concept: `{len(TARGET_LANGUAGES)}`
+- Core executable syntax concepts: `{sum(1 for concept in LEXICON_CONCEPTS if concept['execution_tier'] == 'core')}`
+- Lexicon-only concepts for docs, learning, autocomplete, translation, and future syntax expansion: `{sum(1 for concept in LEXICON_CONCEPTS if concept['execution_tier'] == 'lexicon')}`
+
+## Category Coverage
+
+| Category | Concepts |
+| --- | --- |
+{category_rows}
+
+## Data Model
+
+Each concept is stored once in a global catalog, then expanded into:
+- source-language glossary entries with native aliases, formal aliases, informal aliases, and borrowed aliases
+- target-language glossary entries with canonical output tokens or APIs
+- a shared `lang/lexicon.json` database for tooling, validation, search, IDE integrations, and future package plugins
+
+### Concept JSON Example
+
+```json
+{json.dumps(schema_example, ensure_ascii=False, indent=2)}
+```
+
+## Synonym Strategy
+
+- `aliases`: the full accepted alias set for search, docs, and future parser expansion
+- `formal_aliases`: readable native terms for reference material and teaching
+- `informal_aliases`: compact forms such as underscored identifiers
+- `borrowed_aliases`: English fallbacks and interoperable loanwords
+
+## Context Strategy
+
+Concepts carry explicit `category`, `domain`, and `contexts` tags so ambiguous words can be split safely:
+- `open` remains a core executable concept
+- `open_file` is a filesystem lexicon concept
+- `request` is a networking concept
+- `query` is a database concept
+- `syntax_error` and `type_error` stay inside diagnostics
+
+## Scaling Model
+
+- Add a concept once to `tools/lexicon_engine.py`
+- Regenerate packs and docs with `python tools/generate_seed_data.py`
+- The concept automatically appears in:
+  - `lang/catalog.json`
+  - `lang/lexicon.json`
+  - every source glossary
+  - every target glossary
+  - language reference docs
+  - pair reference docs
+
+## Validation Rules
+
+- The generator is UTF-8 only
+- Each concept gets a stable `id`
+- Category and domain tags are mandatory
+- Focus languages receive native-term generation from token dictionaries plus existing core aliases
+- Missing target-specific renderings fall back to canonical English terms rather than cross-language leakage
+"""
+    ).strip() + "\n"
+    (ROOT / "docs" / "lexicon-engine.md").write_text(content, encoding="utf-8")
+
+    sample_rows = []
+    sample_languages = ["vietnamese", "arabic", "chinese-simplified", "japanese", "hindi", "thai"]
+    sample_targets = ["python", "javascript", "java", "bash"]
+    for concept_id in SAMPLE_CONCEPTS:
+        concept = LEXICON_INDEX[concept_id]
+        language_cells = [
+            source_lexicon_entry(language_id, SOURCE_LANGUAGES[language_id], concept_id)["localized_term"]
+            for language_id in sample_languages
+        ]
+        target_cells = [target_term_for_concept(target_id, concept_id) for target_id in sample_targets]
+        sample_rows.append(
+            f"| `{concept_id}` | `{concept['category']}` | "
+            + " | ".join(f"`{value}`" for value in language_cells + target_cells)
+            + " |"
+        )
+    sample_rows_text = "\n".join(sample_rows)
+
+    samples = textwrap.dedent(
+        """# Lexicon Samples
+
+Representative multilingual samples from the full generated lexicon.
+
+| Concept | Category | Vietnamese | Arabic | Chinese (Simplified) | Japanese | Hindi | Thai | Python | JavaScript | Java | Bash |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+"""
+    ).strip() + "\n" + sample_rows_text + "\n"
+    (ROOT / "docs" / "lexicon-samples.md").write_text(samples, encoding="utf-8")
 
 
 def build_readme() -> None:
+    language_rows = []
+    localized_sections = []
+    for language_id, language in SOURCE_LANGUAGES.items():
+        language_rows.append(
+            f"| {language['native_name']} | {language['english_name']} | {language['script']} | {len(LEXICON_CONCEPTS)} | [reference](docs/{language_id}/reference.md) | [python](docs/{language_id}/python.md) |"
+        )
+        localized_sections.append(
+            textwrap.dedent(
+                f"""## {language['native_name']}
+
+{language['summary']}
+
+```text
+{hello_example(language_id, language, "python")}
+```
+
+Docs: [reference](docs/{language_id}/reference.md), [Python](docs/{language_id}/python.md)"""
+            ).strip()
+        )
+    language_rows_text = "\n".join(language_rows)
+    localized_sections_text = "\n\n".join(localized_sections)
+
     content = textwrap.dedent(
-        f"""
-        # NativeLang
+        f"""# LanguagePack
 
-        NativeLang is a C++ transpiler core that lets developers write source files with native-language keywords and transpile them into standard target languages.
+LanguagePack is the installable product.
+NativeLang is the C++ transpiler core inside that product.
 
-        Seed data in this repository currently ships:
-        - {len(SOURCE_PACKS)} native-language packs
-        - {len(TARGET_PACKS)} target-language packs
-        - hardware-aware performance profiling
-        - an interactive setup flow and CLI
+Developers can write with localized keywords, built-ins, and documentation terms, then transpile to standard languages such as Python, JavaScript, Java, Go, Rust, Ruby, PHP, Swift, Kotlin, R, Dart, Perl, Haskell, Scala, Bash, C, C++, and C#.
 
-        ## Build
+This repository currently ships:
+- `{len(SOURCE_LANGUAGES)}` source-language packs
+- `{len(TARGET_LANGUAGES)}` target-language packs
+- `{len(LEXICON_CONCEPTS)}` categorized programming concepts per language
+- localized setup message catalogs
+- generated references for every source/target pairing
+- a shared concept-centric global lexicon database in `lang/lexicon.json`
 
-        ```bash
-        cmake -S . -B build
-        cmake --build build
-        ctest --test-dir build
-        ```
+## Build
 
-        ## Example
+```bash
+cmake -S . -B build
+cmake --build build
+ctest --test-dir build
+```
 
-        ```text
-        #nativelang: vietnamese
-        #target: python
-        in ra("Xin chao")
-        ```
+## Install
 
-        ```bash
-        build/nativelang transpile hello.nl --output hello.py
-        ```
-        """
+```bash
+pip install languagepack
+languagepack init
+```
+
+```powershell
+py -m pip install languagepack
+languagepack init
+```
+
+## Hybrid Real-File Mode
+
+Write native-language code directly inside real source files.
+
+```python
+# nativelang: vietnamese
+# target: python
+in ra("Xin chao")
+```
+
+```bash
+languagepack transpile hello.py
+languagepack run hello.py
+```
+
+By default, LanguagePack writes a sidecar file like `hello.generated.py` when the output extension matches the source extension.
+
+## Final Phase Docs
+
+- [Architecture](docs/architecture.md)
+- [Final Expansion Phase](docs/final-expansion-phase.md)
+- [Examples Matrix](docs/examples-matrix.md)
+- [Lexicon Engine](docs/lexicon-engine.md)
+- [Lexicon Samples](docs/lexicon-samples.md)
+- [README Plan](docs/readme-plan.md)
+- [Expansion Plan](docs/expansion-plan.md)
+
+## Language List
+
+| Native name | English name | Script | Vocabulary terms | Reference | Python quick start |
+| --- | --- | --- | --- | --- | --- |
+{language_rows_text}
+
+## Localized Quick Start
+
+{localized_sections_text}"""
     ).strip() + "\n"
     (ROOT / "README.md").write_text(content, encoding="utf-8")
 
 
 def main() -> None:
+    build_catalog()
     build_index()
     build_source_packs()
     build_target_packs()
-    build_docs()
+    build_language_reference_docs()
+    build_target_pair_docs()
+    build_languages_doc()
+    build_lexicon_engine_docs()
     build_readme()
 
 

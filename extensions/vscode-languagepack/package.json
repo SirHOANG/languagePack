@@ -1,0 +1,126 @@
+{
+  "name": "languagepack-vscode",
+  "displayName": "LanguagePack Hybrid Files",
+  "description": "Header-aware VS Code support for LanguagePack native-language code inside real source files.",
+  "version": "0.1.0",
+  "publisher": "languagepack",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:languagepack.validateCurrentFile",
+    "onCommand:languagepack.showResolvedExecutable",
+    "onLanguage:python",
+    "onLanguage:javascript",
+    "onLanguage:typescript",
+    "onLanguage:cpp"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "languagepack.validateCurrentFile",
+        "title": "LanguagePack: Validate Current File"
+      },
+      {
+        "command": "languagepack.showResolvedExecutable",
+        "title": "LanguagePack: Show Resolved Executable"
+      }
+    ],
+    "configuration": {
+      "title": "LanguagePack",
+      "properties": {
+        "languagepack.executablePath": {
+          "type": "string",
+          "default": "languagepack",
+          "description": "Path to the languagepack CLI used for transpilation and validation."
+        },
+        "languagepack.autoSwitchMode": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically switch header-marked real source files into LanguagePack language modes."
+        },
+        "languagepack.validateOnSave": {
+          "type": "boolean",
+          "default": true,
+          "description": "Validate the current file on save by transpiling to a temporary generated output."
+        },
+        "languagepack.pythonCommand": {
+          "type": "string",
+          "default": "python",
+          "description": "Python executable used for validating generated Python output."
+        },
+        "languagepack.nodeCommand": {
+          "type": "string",
+          "default": "node",
+          "description": "Node executable used for validating generated JavaScript output."
+        },
+        "languagepack.cppCompilerCommand": {
+          "type": "string",
+          "default": "g++",
+          "description": "C++ compiler used for syntax-checking generated C++ output."
+        }
+      }
+    },
+    "languages": [
+      {
+        "id": "languagepack-python",
+        "aliases": [
+          "LanguagePack Python"
+        ],
+        "extensions": [],
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "languagepack-javascript",
+        "aliases": [
+          "LanguagePack JavaScript"
+        ],
+        "extensions": [],
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "languagepack-typescript",
+        "aliases": [
+          "LanguagePack TypeScript"
+        ],
+        "extensions": [],
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "languagepack-cpp",
+        "aliases": [
+          "LanguagePack C++"
+        ],
+        "extensions": [],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "languagepack-python",
+        "scopeName": "source.languagepack.python",
+        "path": "./syntaxes/languagepack-python.tmLanguage.json"
+      },
+      {
+        "language": "languagepack-javascript",
+        "scopeName": "source.languagepack.javascript",
+        "path": "./syntaxes/languagepack-javascript.tmLanguage.json"
+      },
+      {
+        "language": "languagepack-typescript",
+        "scopeName": "source.languagepack.typescript",
+        "path": "./syntaxes/languagepack-typescript.tmLanguage.json"
+      },
+      {
+        "language": "languagepack-cpp",
+        "scopeName": "source.languagepack.cpp",
+        "path": "./syntaxes/languagepack-cpp.tmLanguage.json"
+      }
+    ]
+  }
+}

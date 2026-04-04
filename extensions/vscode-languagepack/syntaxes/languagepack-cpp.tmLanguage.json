@@ -1,0 +1,12 @@
+{
+  "scopeName": "source.languagepack.cpp",
+  "patterns": [
+    {
+      "match": "^(\\s*//\\s*(nativelang|target)\\s*:.*)$",
+      "name": "comment.line.double-slash.languagepack.header"
+    },
+    {
+      "include": "source.cpp"
+    }
+  ]
+}

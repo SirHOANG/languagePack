@@ -6,9 +6,13 @@ import os
 import platform
 import shutil
 import sys
+import urllib.error
 import urllib.request
 from dataclasses import dataclass
+from importlib import resources
 from pathlib import Path
+
+from .text import configure_stdio_utf8
 
 
 RELEASE_BASE = "https://github.com/SirHOANG/LanguagePack/releases/download"
@@ -23,12 +27,35 @@ class BootstrapConfig:
 
 
 def repo_root() -> Path:
+    override = os.environ.get("LANGUAGEPACK_SOURCE_ROOT") or os.environ.get("LANGUAGEPACK_REPO_ROOT")
+    if override:
+        return Path(override).expanduser()
     return Path(__file__).resolve().parents[2]
 
 
+def find_workspace_root(start: Path | None = None) -> Path | None:
+    path = (start or Path.cwd()).resolve()
+    while True:
+        has_registry = (path / "lang" / "index.json").exists()
+        has_binary = (path / "build" / "nativelang.exe").exists() or (path / "build" / "nativelang").exists()
+        if has_registry and has_binary:
+            return path
+        if path.parent == path:
+            return None
+        path = path.parent
+
+
 def load_registry() -> dict:
-    with (repo_root() / "lang" / "index.json").open("r", encoding="utf-8") as handle:
-        return json.load(handle)
+    repo_index = repo_root() / "lang" / "index.json"
+    if repo_index.exists():
+        with repo_index.open("r", encoding="utf-8") as handle:
+            return json.load(handle)
+
+    packaged_index = resources.files("languagepack_installer").joinpath("data/index.json")
+    if packaged_index.is_file():
+        return json.loads(packaged_index.read_text(encoding="utf-8"))
+
+    raise FileNotFoundError("Could not locate language registry data for LanguagePack.")
 
 
 def detect_asset_name(version: str) -> str:
@@ -91,14 +118,14 @@ def install_root() -> Path:
         base = Path(os.environ.get("LOCALAPPDATA", Path.home() / "AppData" / "Local"))
     else:
         base = Path.home() / ".local"
-    return base / "NativeLang"
+    return base / "LanguagePack"
 
 
 def config_path() -> Path:
     if os.name == "nt":
         base = Path(os.environ.get("APPDATA", Path.home() / "AppData" / "Roaming"))
-        return base / "NativeLang" / "config.json"
-    return Path.home() / ".nativelang" / "config.json"
+        return base / "LanguagePack" / "config.json"
+    return Path.home() / ".languagepack" / "config.json"
 
 
 def write_config(config: BootstrapConfig) -> None:
@@ -121,32 +148,74 @@ def write_config(config: BootstrapConfig) -> None:
 
 
 def copy_local_bundle(destination: Path) -> bool:
-    built_binary = repo_root() / "build" / "nativelang.exe"
-    unix_binary = repo_root() / "build" / "nativelang"
-    source = built_binary if built_binary.exists() else unix_binary
-    if not source.exists():
-        return False
+    candidate_roots: list[Path] = []
+    workspace_root = find_workspace_root()
+    if workspace_root is not None:
+        candidate_roots.append(workspace_root)
+    candidate_roots.append(repo_root())
 
-    destination.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(source, destination / source.name)
-    lang_dir = repo_root() / "lang"
-    docs_dir = repo_root() / "docs"
-    if lang_dir.exists():
-        shutil.copytree(lang_dir, destination / "lang", dirs_exist_ok=True)
-    if docs_dir.exists():
-        shutil.copytree(docs_dir, destination / "docs", dirs_exist_ok=True)
-    return True
+    seen: set[Path] = set()
+    for root in candidate_roots:
+        if root in seen:
+            continue
+        seen.add(root)
+
+        built_binary = root / "build" / "nativelang.exe"
+        unix_binary = root / "build" / "nativelang"
+        source = built_binary if built_binary.exists() else unix_binary
+        if not source.exists():
+            continue
+
+        destination.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(source, destination / source.name)
+        lang_dir = root / "lang"
+        docs_dir = root / "docs"
+        if lang_dir.exists():
+            shutil.copytree(lang_dir, destination / "lang", dirs_exist_ok=True)
+        if docs_dir.exists():
+            shutil.copytree(docs_dir, destination / "docs", dirs_exist_ok=True)
+        return True
+    return False
 
 
 def download_bundle(destination: Path, version: str) -> None:
     destination.mkdir(parents=True, exist_ok=True)
     archive_path = destination / detect_asset_name(version)
-    print(f"Downloading {binary_url(version)}")
-    urllib.request.urlretrieve(binary_url(version), archive_path)
-    shutil.unpack_archive(str(archive_path), str(destination))
+    url = binary_url(version)
+    print(f"Downloading {url}")
+    try:
+        urllib.request.urlretrieve(url, archive_path)
+    except urllib.error.HTTPError as exc:
+        raise SystemExit(
+            "\n".join(
+                [
+                    f"Could not download LanguagePack binary bundle: HTTP {exc.code}",
+                    f"URL: {url}",
+                    "The requested GitHub release asset does not exist yet.",
+                    "If you are testing from the repository, run `languagepack init` from the repo root after building `build/nativelang.exe`.",
+                    "If you are installing the public package, publish the matching GitHub release asset first.",
+                ]
+            )
+        ) from exc
+    except urllib.error.URLError as exc:
+        raise SystemExit(
+            "\n".join(
+                [
+                    "Could not download LanguagePack binary bundle.",
+                    f"URL: {url}",
+                    f"Network error: {exc.reason}",
+                ]
+            )
+        ) from exc
+    try:
+        shutil.unpack_archive(str(archive_path), str(destination))
+    except (shutil.ReadError, ValueError) as exc:
+        raise SystemExit(f"Downloaded archive could not be unpacked: {archive_path}") from exc
 
 
 def update_path(bin_dir: Path) -> None:
+    if os.environ.get("LANGUAGEPACK_SKIP_PATH_UPDATE", "").strip().lower() in {"1", "true", "yes"}:
+        return
     if os.name == "nt":
         try:
             import winreg
@@ -172,7 +241,18 @@ def update_path(bin_dir: Path) -> None:
         handle.write(f"\n{line}\n")
 
 
+def target_output_extension(bin_dir: Path, target_language: str) -> str:
+    target_path = bin_dir / "lang" / "targets" / f"{target_language}.json"
+    try:
+        payload = json.loads(target_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return ".py"
+    extension = payload.get("output_extension", ".py")
+    return extension if isinstance(extension, str) and extension else ".py"
+
+
 def run(version: str = DEFAULT_VERSION) -> None:
+    configure_stdio_utf8()
     registry = load_registry()
     native_language = prompt_source_language(registry)
     target_language = prompt_target_language(registry)
@@ -189,8 +269,9 @@ def run(version: str = DEFAULT_VERSION) -> None:
     )
     write_config(config)
     update_path(bin_dir)
+    example_file = f"myfile{target_output_extension(bin_dir, target_language)}"
 
     print(
         f"Setup complete! You can now write {native_language} code for {target_language}.\n"
-        f"Run: nativelang run myfile.nl"
+        f"Run: languagepack run {example_file}"
     )

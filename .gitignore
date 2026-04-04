@@ -10,3 +10,10 @@ bin/*
 __pycache__/
 .pytest_cache/
 .venv/
+.venv-test*/
+dist/
+*.egg-info/
+*.generated.py
+*.generated.js
+*.generated.ts
+*.generated.cpp

@@ -1,0 +1,11 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "LanguagePack: Validate Current File",
+      "type": "shell",
+      "command": "echo Run the VS Code command 'LanguagePack: Validate Current File' after installing the local extension.",
+      "problemMatcher": []
+    }
+  ]
+}

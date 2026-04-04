@@ -15,6 +15,7 @@ add_library(nativelang
     src/normalizer.cpp
     src/pack_loader.cpp
     src/transpiler.cpp
+    src/utf8.cpp
 )
 
 target_include_directories(nativelang

@@ -1,0 +1,575 @@
+{
+  "sources": [
+    {
+      "id": "vietnamese",
+      "english_name": "Vietnamese",
+      "native_name": "Tiếng Việt",
+      "aliases": [
+        "vietnamese",
+        "tiếng việt",
+        "tieng viet",
+        "viet",
+        "vi"
+      ],
+      "short_code": "v",
+      "script": "Latin",
+      "regions": [
+        "Vietnam"
+      ],
+      "vocabulary_terms": 568
+    },
+    {
+      "id": "portuguese",
+      "english_name": "Portuguese",
+      "native_name": "Português",
+      "aliases": [
+        "portuguese",
+        "português",
+        "portugues",
+        "pt",
+        "pt-br",
+        "brasil"
+      ],
+      "short_code": "pt",
+      "script": "Latin",
+      "regions": [
+        "Brazil",
+        "Portugal"
+      ],
+      "vocabulary_terms": 568
+    },
+    {
+      "id": "spanish",
+      "english_name": "Spanish",
+      "native_name": "Español",
+      "aliases": [
+        "spanish",
+        "español",
+        "espanol",
+        "es"
+      ],
+      "short_code": "es",
+      "script": "Latin",
+      "regions": [
+        "Spain",
+        "Latin America"
+      ],
+      "vocabulary_terms": 568
+    },
+    {
+      "id": "chinese-simplified",
+      "english_name": "Chinese (Simplified)",
+      "native_name": "中文",
+      "aliases": [
+        "chinese",
+        "simplified chinese",
+        "中文",
+        "zh",
+        "zh-cn"
+      ],
+      "short_code": "zh",
+      "script": "Han",
+      "regions": [
+        "China",
+        "Singapore"
+      ],
+      "vocabulary_terms": 568
+    },
+    {
+      "id": "chinese-traditional",
+      "english_name": "Chinese (Traditional)",
+      "native_name": "繁體中文",
+      "aliases": [
+        "traditional chinese",
+        "繁體中文",
+        "zh-tw"
+      ],
+      "short_code": "zt",
+      "script": "Han",
+      "regions": [
+        "Taiwan",
+        "Hong Kong"
+      ],
+      "vocabulary_terms": 568
+    },
+    {
+      "id": "japanese",
+      "english_name": "Japanese",
+      "native_name": "日本語",
+      "aliases": [
+        "japanese",
+        "日本語",
+        "ja"
+      ],
+      "short_code": "ja",
+      "script": "Kana+Kanji",
+      "regions": [
+        "Japan"
+      ],
+      "vocabulary_terms": 568
+    },
+    {
+      "id": "korean",
+      "english_name": "Korean",
+      "native_name": "한국어",
+      "aliases": [
+        "korean",
+        "한국어",
+        "ko"
+      ],
+      "short_code": "ko",
+      "script": "Hangul",
+      "regions": [
+        "South Korea",
+        "Korea"
+      ],
+      "vocabulary_terms": 568
+    },
+    {
+      "id": "arabic",
+      "english_name": "Arabic",
+      "native_name": "العربية",
+      "aliases": [
+        "arabic",
+        "العربية",
+        "ar"
+      ],
+      "short_code": "ar",
+      "script": "Arabic",
+      "regions": [
+        "Middle East",
+        "North Africa"
+      ],
+      "vocabulary_terms": 568
+    },
+    {
+      "id": "hindi",
+      "english_name": "Hindi",
+      "native_name": "हिन्दी",
+      "aliases": [
+        "hindi",
+        "हिन्दी",
+        "हिंदी",
+        "hi"
+      ],
+      "short_code": "hi",
+      "script": "Devanagari",
+      "regions": [
+        "India"
+      ],
+      "vocabulary_terms": 568
+    },
+    {
+      "id": "bengali",
+      "english_name": "Bengali",
+      "native_name": "বাংলা",
+      "aliases": [
+        "bengali",
+        "বাংলা",
+        "bn"
+      ],
+      "short_code": "bn",
+      "script": "Bengali",
+      "regions": [
+        "Bangladesh",
+        "India"
+      ],
+      "vocabulary_terms": 568
+    },
+    {
+      "id": "urdu",
+      "english_name": "Urdu",
+      "native_name": "اردو",
+      "aliases": [
+        "urdu",
+        "اردو",
+        "ur"
+      ],
+      "short_code": "ur",
+      "script": "Arabic",
+      "regions": [
+        "Pakistan",
+        "India"
+      ],
+      "vocabulary_terms": 568
+    },
+    {
+      "id": "french",
+      "english_name": "French",
+      "native_name": "Français",
+      "aliases": [
+        "french",
+        "français",
+        "francais",
+        "fr"
+      ],
+      "short_code": "fr",
+      "script": "Latin",
+      "regions": [
+        "France",
+        "Francophone Africa",
+        "Canada"
+      ],
+      "vocabulary_terms": 568
+    },
+    {
+      "id": "german",
+      "english_name": "German",
+      "native_name": "Deutsch",
+      "aliases": [
+        "german",
+        "deutsch",
+        "de"
+      ],
+      "short_code": "de",
+      "script": "Latin",
+      "regions": [
+        "Germany",
+        "Austria",
+        "Switzerland"
+      ],
+      "vocabulary_terms": 568
+    },
+    {
+      "id": "italian",
+      "english_name": "Italian",
+      "native_name": "Italiano",
+      "aliases": [
+        "italian",
+        "italiano",
+        "it"
+      ],
+      "short_code": "it",
+      "script": "Latin",
+      "regions": [
+        "Italy"
+      ],
+      "vocabulary_terms": 568
+    },
+    {
+      "id": "russian",
+      "english_name": "Russian",
+      "native_name": "Русский",
+      "aliases": [
+        "russian",
+        "русский",
+        "ru"
+      ],
+      "short_code": "ru",
+      "script": "Cyrillic",
+      "regions": [
+        "Russia",
+        "Eastern Europe"
+      ],
+      "vocabulary_terms": 568
+    },
+    {
+      "id": "turkish",
+      "english_name": "Turkish",
+      "native_name": "Türkçe",
+      "aliases": [
+        "turkish",
+        "türkçe",
+        "turkce",
+        "tr"
+      ],
+      "short_code": "tr",
+      "script": "Latin",
+      "regions": [
+        "Turkey"
+      ],
+      "vocabulary_terms": 568
+    },
+    {
+      "id": "indonesian",
+      "english_name": "Indonesian",
+      "native_name": "Bahasa Indonesia",
+      "aliases": [
+        "indonesian",
+        "bahasa indonesia",
+        "indonesia",
+        "id"
+      ],
+      "short_code": "id",
+      "script": "Latin",
+      "regions": [
+        "Indonesia"
+      ],
+      "vocabulary_terms": 568
+    },
+    {
+      "id": "malay",
+      "english_name": "Malay",
+      "native_name": "Bahasa Melayu",
+      "aliases": [
+        "malay",
+        "bahasa melayu",
+        "melayu",
+        "ms"
+      ],
+      "short_code": "ms",
+      "script": "Latin",
+      "regions": [
+        "Malaysia",
+        "Brunei"
+      ],
+      "vocabulary_terms": 568
+    },
+    {
+      "id": "thai",
+      "english_name": "Thai",
+      "native_name": "ไทย",
+      "aliases": [
+        "thai",
+        "ไทย",
+        "th"
+      ],
+      "short_code": "th",
+      "script": "Thai",
+      "regions": [
+        "Thailand"
+      ],
+      "vocabulary_terms": 568
+    },
+    {
+      "id": "tagalog",
+      "english_name": "Tagalog",
+      "native_name": "Tagalog",
+      "aliases": [
+        "tagalog",
+        "filipino",
+        "tagalog",
+        "tl"
+      ],
+      "short_code": "tl",
+      "script": "Latin",
+      "regions": [
+        "Philippines"
+      ],
+      "vocabulary_terms": 568
+    },
+    {
+      "id": "persian",
+      "english_name": "Persian",
+      "native_name": "فارسی",
+      "aliases": [
+        "persian",
+        "farsi",
+        "فارسی",
+        "fa"
+      ],
+      "short_code": "fa",
+      "script": "Arabic",
+      "regions": [
+        "Iran",
+        "Afghanistan"
+      ],
+      "vocabulary_terms": 568
+    },
+    {
+      "id": "swahili",
+      "english_name": "Swahili",
+      "native_name": "Kiswahili",
+      "aliases": [
+        "swahili",
+        "kiswahili",
+        "sw"
+      ],
+      "short_code": "sw",
+      "script": "Latin",
+      "regions": [
+        "East Africa"
+      ],
+      "vocabulary_terms": 568
+    },
+    {
+      "id": "polish",
+      "english_name": "Polish",
+      "native_name": "Polski",
+      "aliases": [
+        "polish",
+        "polski",
+        "pl"
+      ],
+      "short_code": "pl",
+      "script": "Latin",
+      "regions": [
+        "Poland"
+      ],
+      "vocabulary_terms": 568
+    },
+    {
+      "id": "dutch",
+      "english_name": "Dutch",
+      "native_name": "Nederlands",
+      "aliases": [
+        "dutch",
+        "nederlands",
+        "nl"
+      ],
+      "short_code": "nl",
+      "script": "Latin",
+      "regions": [
+        "Netherlands",
+        "Belgium"
+      ],
+      "vocabulary_terms": 568
+    },
+    {
+      "id": "ukrainian",
+      "english_name": "Ukrainian",
+      "native_name": "Українська",
+      "aliases": [
+        "ukrainian",
+        "українська",
+        "uk"
+      ],
+      "short_code": "uk",
+      "script": "Cyrillic",
+      "regions": [
+        "Ukraine"
+      ],
+      "vocabulary_terms": 568
+    },
+    {
+      "id": "romanian",
+      "english_name": "Romanian",
+      "native_name": "Română",
+      "aliases": [
+        "romanian",
+        "română",
+        "romana",
+        "ro"
+      ],
+      "short_code": "ro",
+      "script": "Latin",
+      "regions": [
+        "Romania",
+        "Moldova"
+      ],
+      "vocabulary_terms": 568
+    },
+    {
+      "id": "czech",
+      "english_name": "Czech",
+      "native_name": "Čeština",
+      "aliases": [
+        "czech",
+        "čeština",
+        "cestina",
+        "cs"
+      ],
+      "short_code": "cs",
+      "script": "Latin",
+      "regions": [
+        "Czech Republic"
+      ],
+      "vocabulary_terms": 568
+    },
+    {
+      "id": "hungarian",
+      "english_name": "Hungarian",
+      "native_name": "Magyar",
+      "aliases": [
+        "hungarian",
+        "magyar",
+        "hu"
+      ],
+      "short_code": "hu",
+      "script": "Latin",
+      "regions": [
+        "Hungary"
+      ],
+      "vocabulary_terms": 568
+    },
+    {
+      "id": "greek",
+      "english_name": "Greek",
+      "native_name": "Ελληνικά",
+      "aliases": [
+        "greek",
+        "ελληνικά",
+        "el"
+      ],
+      "short_code": "el",
+      "script": "Greek",
+      "regions": [
+        "Greece",
+        "Cyprus"
+      ],
+      "vocabulary_terms": 568
+    },
+    {
+      "id": "hebrew",
+      "english_name": "Hebrew",
+      "native_name": "עברית",
+      "aliases": [
+        "hebrew",
+        "עברית",
+        "he"
+      ],
+      "short_code": "he",
+      "script": "Hebrew",
+      "regions": [
+        "Israel"
+      ],
+      "vocabulary_terms": 568
+    }
+  ],
+  "targets": [
+    "python",
+    "javascript",
+    "typescript",
+    "lua",
+    "java",
+    "c",
+    "cpp",
+    "csharp",
+    "go",
+    "rust",
+    "ruby",
+    "php",
+    "swift",
+    "kotlin",
+    "r",
+    "dart",
+    "perl",
+    "haskell",
+    "scala",
+    "bash"
+  ],
+  "lexicon": {
+    "concepts": 568,
+    "focus_languages": [
+      "vietnamese",
+      "arabic",
+      "chinese-simplified",
+      "japanese",
+      "korean",
+      "spanish",
+      "portuguese",
+      "french",
+      "german",
+      "hindi",
+      "thai"
+    ],
+    "categories": {
+      "collections": 10,
+      "concurrency": 35,
+      "control_flow": 28,
+      "database": 53,
+      "declaration": 47,
+      "docs": 8,
+      "errors": 41,
+      "files": 56,
+      "functional": 35,
+      "io": 2,
+      "logic": 8,
+      "networking": 54,
+      "oop": 40,
+      "operators": 46,
+      "tooling": 53,
+      "types": 52
+    }
+  }
+}

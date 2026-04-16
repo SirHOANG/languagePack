@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68", "wheel>=0.38"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "languagepack"
+version = "0.1.0"
+description = "LanguagePack bootstrap CLI for the NativeLang transpiler"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+dependencies = []
+
+[project.scripts]
+languagepack = "languagepack.cli:main"
+languagepack-bootstrap = "languagepack.bootstrap:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+languagepack = ["data/*.json"]

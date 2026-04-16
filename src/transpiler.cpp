@@ -1,5 +1,6 @@
 #include "nativelang/transpiler.hpp"
 
+#include <cctype>
 #include <fstream>
 #include <iterator>
 #include <optional>

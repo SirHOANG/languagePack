@@ -23,15 +23,16 @@ ctest --test-dir build
 
 ## Install
 
-```bash
+```text
 pip install languagepack
-languagepack init
+py -m pip install languagepack         (Windows)
+python3 -m pip install languagepack    (Linux/macOS)
+npm install -g languagepack            (Node.js users)
+curl -fsSL https://raw.githubusercontent.com/SirHOANG/LanguagePack/main/installer/install.sh | sh
+irm https://raw.githubusercontent.com/SirHOANG/LanguagePack/main/installer/install.ps1 | iex
 ```
 
-```powershell
-py -m pip install languagepack
-languagepack init
-```
+After installing, run `languagepack init`.
 
 ## Hybrid Real-File Mode
 

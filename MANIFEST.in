@@ -1,0 +1,8 @@
+include README.md
+include LICENSE
+include package.json
+recursive-include bin *.js
+recursive-include installer *.bat *.md *.ps1 *.py *.sh *.toml
+recursive-include include *.hpp
+recursive-include lang *.json
+recursive-include src/languagepack/data *.json
